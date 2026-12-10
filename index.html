@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Association La Brèche · 3 propositions simplifiées</title>
-  <meta name="description" content="Trois pistes simplifiées pour le site vitrine de l'Association La Brèche à Genève, intégrant les retours du comité.">
+  <title>Association La Brèche · 3 pistes simplifiées</title>
+  <meta name="description" content="Trois pistes simplifiées autour de l'univers des brèches et murs ouverts pour le site vitrine de l'Association La Brèche à Genève.">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +14,9 @@
     :root {
       color-scheme: light;
       --bg: oklch(0.985 0.005 84);
-      --surface: oklch(0.955 0.007 80);
+      --surface: oklch(0.95 0.006 82);
       --card: oklch(0.994 0.003 84);
-      --line: oklch(0.86 0.008 76);
+      --line: oklch(0.855 0.008 76);
       --ink: oklch(0.19 0.009 55);
       --muted: oklch(0.43 0.01 58);
       --brick: oklch(0.53 0.168 40);
@@ -58,11 +58,11 @@
       font-weight: 600;
       line-height: 1.08;
       letter-spacing: -0.025em;
-      max-width: 22ch;
+      max-width: 24ch;
     }
     .intro {
       margin-top: 14px;
-      max-width: 62ch;
+      max-width: 64ch;
       color: var(--muted);
     }
 
@@ -112,6 +112,7 @@
       height: 100%;
       object-fit: cover;
     }
+    .card__visual--right img { object-position: 70% 50%; }
     .card__swatch {
       display: flex;
       height: 7px;
@@ -184,15 +185,15 @@
   <header>
     <div class="wrap">
       <img class="brand" src="assets/brand/logo-lettres-brique.svg" alt="La Brèche" width="146" height="39">
-      <h1>Trois pistes simplifiées pour La Brèche</h1>
+      <h1>Trois pistes simplifiées autour des brèches et matières</h1>
       <p class="intro">
-        Suite aux premiers retours, voici trois directions plus simples, lisibles et calmes, chacune avec une ambiance et une typographie distinctes. Les contenus, nouvelles et projets restent des exemples en attente des textes et photos définitifs.
+        Ces trois propositions gardent l'univers de vos inspirations (murs de béton, fissures, briques et vie qui perce) dans des mises en page calmes, directes et sans effets complexes, en intégrant l'ensemble de vos premiers retours.
       </p>
       <ul class="changes" aria-label="Retours intégrés dans les trois pistes">
+        <li>Photos de brèches, fissures et briques</li>
         <li>Onglet News (membres, événements, projets)</li>
         <li>Aucun mot souligné dans le texte</li>
         <li>Suppression du bandeau défilant des verbes</li>
-        <li>Navigation et mise en page simplifiées</li>
         <li>Suppression de la cartouche</li>
         <li>Trois typographies revues</li>
       </ul>
@@ -204,84 +205,84 @@
       <div class="grid">
         <article class="card">
           <div class="card__visual">
-            <img src="assets/geneve-augustins.jpg" alt="Aperçu ambiance Piste 1 : Place des Augustins à Genève" width="1280" height="708">
+            <img src="assets/breche-beton-lierre.jpg" alt="Lierre poussant dans une fissure verticale d'un mur de béton" width="1280" height="938">
           </div>
           <div class="card__swatch" aria-hidden="true">
-            <span style="background: oklch(0.985 0.008 85);"></span>
-            <span style="background: oklch(0.54 0.165 40);"></span>
-            <span style="background: oklch(0.32 0.045 158);"></span>
+            <span style="background: oklch(0.948 0.007 82);"></span>
+            <span style="background: oklch(0.53 0.165 39);"></span>
+            <span style="background: oklch(0.30 0.05 148);"></span>
           </div>
           <div class="card__body">
             <div>
               <p class="card__num">Piste 01</p>
-              <h2>Lien &amp; Quartier</h2>
+              <h2>Fissure &amp; Vie</h2>
             </div>
             <p class="card__desc">
-              La plus chaleureuse et associative, proche de l'esprit de simplicité de Les Jardins de Cocagne. News mises en avant dès le haut de page et démarches en accordéon numéroté.
+              La plus chaleureuse et associative (esprit Les Jardins de Cocagne) : le béton fendu par la végétation et la brique, News en tête de page et démarches en accordéon numéroté.
             </p>
             <ul class="specs">
-              <li><strong>Typo :</strong> Bricolage Grotesque + Source Sans 3</li>
-              <li><strong>Ambiance :</strong> papier chaud, brique et vert Arve discret</li>
+              <li><strong>Typo :</strong> Bricolage Grotesque + Onest</li>
+              <li><strong>Ambiance :</strong> pierre douce, brique et vert lierre</li>
               <li><strong>News :</strong> cartes filtrables par thème</li>
             </ul>
             <div class="card__cta">
-              <a class="btn" href="v1-quartier/index.html">Ouvrir la Piste 01 →</a>
+              <a class="btn" href="v1-fissure/index.html">Ouvrir la Piste 01 →</a>
             </div>
           </div>
         </article>
 
         <article class="card">
-          <div class="card__visual">
-            <img src="assets/plaine-de-plainpalais.webp" alt="Aperçu ambiance Piste 2 : Plaine de Plainpalais à Genève" width="1280" height="853">
+          <div class="card__visual card__visual--right">
+            <img src="assets/breche-mur-plainpalais.jpg" alt="Mur de crépi fissuré et briques ouvertes sur la Plaine de Plainpalais" width="1600" height="1000">
           </div>
           <div class="card__swatch" aria-hidden="true">
             <span style="background: oklch(0.99 0.004 85);"></span>
-            <span style="background: oklch(0.962 0.005 80);"></span>
-            <span style="background: oklch(0.54 0.172 40);"></span>
+            <span style="background: oklch(0.84 0.006 82);"></span>
+            <span style="background: oklch(0.53 0.172 40);"></span>
           </div>
           <div class="card__body">
             <div>
               <p class="card__num">Piste 02</p>
-              <h2>Épure Suisse</h2>
+              <h2>Brèche sur Genève</h2>
             </div>
             <p class="card__desc">
-              La plus sobre et la plus fidèle à la maquette PDF d'origine : grands espaces clairs, filets fins, statuts en brique sans soulignement, projets numérotés et contact en tableau.
+              L'image forte du mur ouvert sur Plainpalais en bannière fixe et calme (zéro WebGL ni scroll piégé), suivie de la sobriété de votre maquette PDF : statuts en brique, agenda News et contact en tableau.
             </p>
             <ul class="specs">
               <li><strong>Typo :</strong> Hanken Grotesk (mono-famille ouverte)</li>
-              <li><strong>Ambiance :</strong> ivoire, pierre très claire et brique précise</li>
+              <li><strong>Ambiance :</strong> ivoire, crépi clair et brique précise</li>
               <li><strong>News :</strong> liste chronologique façon agenda culturel</li>
             </ul>
             <div class="card__cta">
-              <a class="btn" href="v2-epure/index.html">Ouvrir la Piste 02 →</a>
+              <a class="btn" href="v2-breche/index.html">Ouvrir la Piste 02 →</a>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="card__visual">
-            <img src="assets/geneve-jonction-confluence.jpg" alt="Aperçu ambiance Piste 3 : La Jonction à Genève" width="1280" height="853">
+            <img src="assets/breche-ardoise-brique.jpg" alt="Mur d'enduit gris fissuré laissant apparaître des briques rouges" width="1280" height="853">
           </div>
           <div class="card__swatch" aria-hidden="true">
-            <span style="background: oklch(0.946 0.007 80);"></span>
+            <span style="background: oklch(0.935 0.006 82);"></span>
             <span style="background: oklch(0.988 0.005 84);"></span>
-            <span style="background: oklch(0.505 0.165 39);"></span>
+            <span style="background: oklch(0.50 0.165 39);"></span>
           </div>
           <div class="card__body">
             <div>
               <p class="card__num">Piste 03</p>
-              <h2>Matière &amp; Ville</h2>
+              <h2>Béton &amp; Brique</h2>
             </div>
             <p class="card__desc">
-              Un équilibre entre l'univers béton/brique des inspirations initiales et une lecture calme et directe : grande photo urbaine, bande brique pour les statuts et une actualité à la une.
+              La plus architecturale et matière : diptyque de murs fissurés sur brique en ouverture, légère trame de crépi, bande brique assumée pour les statuts et une actualité à la une.
             </p>
             <ul class="specs">
               <li><strong>Typo :</strong> Spectral (serif fine) + Schibsted Grotesk</li>
-              <li><strong>Ambiance :</strong> pierre claire, papier et brique assumée</li>
+              <li><strong>Ambiance :</strong> béton clair texturé, papier et brique franche</li>
               <li><strong>News :</strong> une brève à la une + flux filtrable</li>
             </ul>
             <div class="card__cta">
-              <a class="btn" href="v3-matiere/index.html">Ouvrir la Piste 03 →</a>
+              <a class="btn" href="v3-beton/index.html">Ouvrir la Piste 03 →</a>
             </div>
           </div>
         </article>
