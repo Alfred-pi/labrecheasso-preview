@@ -3,350 +3,296 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Association La Brèche · Genève</title>
-  <meta name="description" content="Association La Brèche à Genève : réfléchir, agir et promouvoir des dynamiques sociales et culturelles dans la perspective d'un développement urbain durable.">
+  <title>Association La Brèche · 3 propositions simplifiées</title>
+  <meta name="description" content="Trois pistes simplifiées pour le site vitrine de l'Association La Brèche à Genève, intégrant les retours du comité.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#b5b3ae">
   <link rel="icon" href="data:,">
-  <script>
-    /* Before first paint: the motion flag, and the "wall" flag that switches
-       the opening story from a plain page to the pinned WebGL scene. Without
-       them every element sits in its final, readable state. */
-    (function () {
-      var d = document.documentElement;
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) return;
-      d.classList.add('motion');
-      if (window.WebGL2RenderingContext && !/[?&]mur=0\b/.test(window.location.search)) d.classList.add('wall');
-    })();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..900;1,400..900&family=Instrument+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: oklch(0.985 0.005 84);
+      --surface: oklch(0.955 0.007 80);
+      --card: oklch(0.994 0.003 84);
+      --line: oklch(0.86 0.008 76);
+      --ink: oklch(0.19 0.009 55);
+      --muted: oklch(0.43 0.01 58);
+      --brick: oklch(0.53 0.168 40);
+      --brick-hover: oklch(0.45 0.16 39);
+      --cream: oklch(0.99 0.004 84);
+      --max: 1120px;
+      --gutter: clamp(20px, 5vw, 48px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Hanken Grotesk', system-ui, sans-serif;
+      font-size: 1.03125rem;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    .wrap {
+      max-width: calc(var(--max) + var(--gutter) * 2);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    header {
+      padding-block: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 40px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { width: 146px; height: auto; }
+    h1 {
+      margin-top: 24px;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      max-width: 22ch;
+    }
+    .intro {
+      margin-top: 14px;
+      max-width: 62ch;
+      color: var(--muted);
+    }
+
+    .changes {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .changes li {
+      padding: 5px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    main { padding-block: clamp(36px, 5vw, 64px) clamp(56px, 7vw, 88px); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .card__visual {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .card__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card__swatch {
+      display: flex;
+      height: 7px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .card__swatch span { flex: 1; }
+
+    .card__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 24px;
+    }
+    .card__num {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--brick);
+    }
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .card__desc { color: var(--muted); }
+
+    .specs {
+      margin-top: 4px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .specs li { color: var(--muted); }
+    .specs strong { color: var(--ink); font-weight: 600; }
+
+    .card__cta {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 6px;
+      background: var(--brick);
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: background-color 0.2s ease;
+    }
+    .btn:hover { background: var(--brick-hover); }
+
+    footer {
+      padding-block: 24px 40px;
+      border-top: 1px solid var(--line);
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#association">Passer le récit d'ouverture</a>
-  <div class="page-bar" data-page-bar aria-hidden="true"></div>
-
-  <header class="site-header" data-header>
-    <div class="site-header__bar">
-      <a class="brand" href="#top" aria-label="Association La Brèche, retour en haut">
-        <img src="assets/brand/logo-brique.svg" alt="La Brèche" width="132" height="38">
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-        <span class="menu-toggle__label" data-menu-label>Menu</span>
-        <span class="menu-toggle__icon" aria-hidden="true"></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Navigation principale" data-menu>
-        <div class="site-nav__links">
-          <a href="#association" data-nav-link="association"><span class="site-nav__num" aria-hidden="true">01</span>L'association</a>
-          <a href="#projets" data-nav-link="projets"><span class="site-nav__num" aria-hidden="true">02</span>Les projets</a>
-          <a href="#contact" data-nav-link="contact"><span class="site-nav__num" aria-hidden="true">03</span>Contact</a>
-        </div>
-        <a class="site-nav__cta" href="#participer" data-nav-link="participer" data-magnetic>
-          <span>Devenir membre</span>
-          <span class="site-nav__arrow" aria-hidden="true">→</span>
-        </a>
-        <div class="site-nav__meta">
-          <p class="label">Place des Augustins 3 · 1205 Genève</p>
-          <a href="mailto:contact@labrecheasso.ch">contact@labrecheasso.ch</a>
-        </div>
-      </nav>
+  <header>
+    <div class="wrap">
+      <img class="brand" src="assets/brand/logo-lettres-brique.svg" alt="La Brèche" width="146" height="39">
+      <h1>Trois pistes simplifiées pour La Brèche</h1>
+      <p class="intro">
+        Suite aux premiers retours, voici trois directions plus simples, lisibles et calmes, chacune avec une ambiance et une typographie distinctes. Les contenus, nouvelles et projets restent des exemples en attente des textes et photos définitifs.
+      </p>
+      <ul class="changes" aria-label="Retours intégrés dans les trois pistes">
+        <li>Onglet News (membres, événements, projets)</li>
+        <li>Aucun mot souligné dans le texte</li>
+        <li>Suppression du bandeau défilant des verbes</li>
+        <li>Navigation et mise en page simplifiées</li>
+        <li>Suppression de la cartouche</li>
+        <li>Trois typographies revues</li>
+      </ul>
     </div>
   </header>
 
-  <main id="main">
-    <!-- ============================== LE RÉCIT ==============================
-         Six beats over one wall. With WebGL and motion, the wall is pinned and
-         the scroll drives it: the crack runs, the render falls, the bricks
-         leave, the camera goes through. Each of the three verbs of the
-         statutes is tied to one of those gestures. Otherwise the same beats
-         read as a plain column next to a still image. -->
-    <section class="story" id="top" data-story aria-label="Du mur à la ville">
-      <div class="story__pin">
-        <div class="story__wall">
-          <canvas class="story__canvas" data-wall aria-hidden="true"></canvas>
-          <canvas class="story__debris" data-debris aria-hidden="true"></canvas>
-          <img class="story__still" src="media/mur-ouvert.jpg" alt="Un mur crépi traversé par une longue fissure&nbsp;: le crépi est tombé par plaques, la brique apparaît et, par la brèche, on voit la Plaine de Plainpalais à Genève" width="1600" height="1000" decoding="async">
-        </div>
-
-        <div class="story__beats">
-          <div class="beat beat--hero" data-beat="hero">
-            <p class="label beat__place">Genève · Place des Augustins</p>
-            <h1 class="beat__title" id="hero-title">
-              <span class="line"><span>Ouvrir</span></span>
-              <span class="line"><span>des brèches</span></span>
-              <span class="line"><span>dans la ville.</span></span>
-            </h1>
-            <p class="beat__lead">
-              À Genève, nous faisons de la culture et du collectif un levier pour imaginer la ville autrement.
+  <main>
+    <div class="wrap">
+      <div class="grid">
+        <article class="card">
+          <div class="card__visual">
+            <img src="assets/geneve-augustins.jpg" alt="Aperçu ambiance Piste 1 : Place des Augustins à Genève" width="1280" height="708">
+          </div>
+          <div class="card__swatch" aria-hidden="true">
+            <span style="background: oklch(0.985 0.008 85);"></span>
+            <span style="background: oklch(0.54 0.165 40);"></span>
+            <span style="background: oklch(0.32 0.045 158);"></span>
+          </div>
+          <div class="card__body">
+            <div>
+              <p class="card__num">Piste 01</p>
+              <h2>Lien &amp; Quartier</h2>
+            </div>
+            <p class="card__desc">
+              La plus chaleureuse et associative, proche de l'esprit de simplicité de Les Jardins de Cocagne. News mises en avant dès le haut de page et démarches en accordéon numéroté.
             </p>
-            <div class="beat__actions">
-              <a class="btn btn--brick" href="#participer" data-magnetic>Devenir membre</a>
-              <a class="btn btn--line" href="#association" data-magnetic>L'association</a>
+            <ul class="specs">
+              <li><strong>Typo :</strong> Bricolage Grotesque + Source Sans 3</li>
+              <li><strong>Ambiance :</strong> papier chaud, brique et vert Arve discret</li>
+              <li><strong>News :</strong> cartes filtrables par thème</li>
+            </ul>
+            <div class="card__cta">
+              <a class="btn" href="v1-quartier/index.html">Ouvrir la Piste 01 →</a>
             </div>
           </div>
+        </article>
 
-          <div class="beat beat--context" data-beat="context">
-            <p class="beat__statement">
-              Une ville ne tient pas que par ses murs. <em>Elle vit par ce qu'on y crée ensemble.</em>
-            </p>
+        <article class="card">
+          <div class="card__visual">
+            <img src="assets/plaine-de-plainpalais.webp" alt="Aperçu ambiance Piste 2 : Plaine de Plainpalais à Genève" width="1280" height="853">
           </div>
-
-          <article class="beat beat--verb" data-beat="think">
-            <p class="label beat__label"><span class="beat__count">01</span> Regarder autrement</p>
-            <h2 class="beat__verb"><span>Réfléchir</span></h2>
-            <p class="beat__story">Questionner la ville telle qu'elle se fait.</p>
-            <p class="beat__text">Observer nos quartiers, écouter leurs usages et imaginer d'autres manières d'habiter Genève durablement.</p>
-          </article>
-
-          <article class="beat beat--verb" data-beat="act">
-            <p class="label beat__label"><span class="beat__count">02</span> Faire ensemble</p>
-            <h2 class="beat__verb"><span>Agir</span></h2>
-            <p class="beat__story">Passer de l'idée au terrain, à hauteur de quartier.</p>
-            <p class="beat__text">Provoquer des rencontres, lancer des initiatives collectives et donner une place concrète à celles et ceux qui font vivre la ville.</p>
-          </article>
-
-          <article class="beat beat--verb" data-beat="promote">
-            <p class="label beat__label"><span class="beat__count">03</span> Faire rayonner</p>
-            <h2 class="beat__verb"><span>Promouvoir</span></h2>
-            <p class="beat__story">Mettre la création au cœur de la vie commune.</p>
-            <p class="beat__text">Soutenir l'expression artistique et culturelle comme force de dialogue, de lien social et de cohésion dans l'espace public.</p>
-          </article>
-
-          <div class="beat beat--arrive" data-beat="arrive">
-            <p class="beat__arrival">La ville commence là où l'on se retrouve.</p>
-            <p class="label beat__caption">Plaine de Plainpalais · Genève</p>
+          <div class="card__swatch" aria-hidden="true">
+            <span style="background: oklch(0.99 0.004 85);"></span>
+            <span style="background: oklch(0.962 0.005 80);"></span>
+            <span style="background: oklch(0.54 0.172 40);"></span>
           </div>
-        </div>
-
-        <nav class="rail" aria-label="Chapitres du récit" data-rail>
-          <ol>
-            <li><button type="button" data-chapter="hero">Le mur</button></li>
-            <li><button type="button" data-chapter="think">Réfléchir</button></li>
-            <li><button type="button" data-chapter="act">Agir</button></li>
-            <li><button type="button" data-chapter="promote">Promouvoir</button></li>
-            <li><button type="button" data-chapter="arrive">La ville</button></li>
-          </ol>
-        </nav>
-
-        <p class="story__hint" data-hint aria-hidden="true">Faites défiler</p>
-      </div>
-    </section>
-
-    <!-- ============================ L'ASSOCIATION ============================ -->
-    <section class="about" id="association" aria-labelledby="about-title">
-      <div class="about__stage" data-unfold>
-      <div class="about__inner">
-        <h2 class="label label--rule" id="about-title" data-reveal>L'association</h2>
-
-        <blockquote class="statute">
-          <p data-words>
-            «&nbsp;Elle a pour but de <span class="nowrap"><em>réfléchir</em>,</span> d'<em>agir</em> et de <em>promouvoir</em> des dynamiques sociales et culturelles dans la perspective d'un développement urbain durable.&nbsp;»
-          </p>
-          <footer data-reveal>Extrait des statuts · Association La Brèche</footer>
-        </blockquote>
-
-        <div class="about__more">
-          <div class="about__text" data-drift-col>
-            <p class="about__lead" data-reveal>
-              La Brèche considère l'expression artistique et culturelle comme un vecteur essentiel de communication, de lien social et de cohésion urbaine.
-            </p>
-            <p data-reveal>
-              Ancrée à la Place des Augustins, l'association rassemble habitants, artistes et partenaires locaux autour d'une même conviction&nbsp;: une ville durable se construit d'abord par ses liens.
-            </p>
-            <dl class="facts" data-reveal="rows">
-              <div><dt>Siège</dt><dd>Place des Augustins 3, 1205 Genève</dd></div>
-              <div><dt>Forme</dt><dd>Association sans but lucratif</dd></div>
-              <div><dt>Comité</dt><dd>Arthur Modoianu, Myriam Abourousse, Patricia Leoz</dd></div>
-            </dl>
-          </div>
-          <figure class="about__figure" data-picture>
-            <div class="about__frame breach-frame">
-              <img src="assets/geneve-jonction-confluence.jpg" alt="La pointe de la Jonction à Genève, où les eaux du Rhône et de l'Arve se rejoignent" width="1280" height="853" loading="lazy" decoding="async">
+          <div class="card__body">
+            <div>
+              <p class="card__num">Piste 02</p>
+              <h2>Épure Suisse</h2>
             </div>
-            <figcaption class="label">La Jonction, Genève</figcaption>
-          </figure>
-        </div>
-      </div>
-      </div>
-    </section>
+            <p class="card__desc">
+              La plus sobre et la plus fidèle à la maquette PDF d'origine : grands espaces clairs, filets fins, statuts en brique sans soulignement, projets numérotés et contact en tableau.
+            </p>
+            <ul class="specs">
+              <li><strong>Typo :</strong> Hanken Grotesk (mono-famille ouverte)</li>
+              <li><strong>Ambiance :</strong> ivoire, pierre très claire et brique précise</li>
+              <li><strong>News :</strong> liste chronologique façon agenda culturel</li>
+            </ul>
+            <div class="card__cta">
+              <a class="btn" href="v2-epure/index.html">Ouvrir la Piste 02 →</a>
+            </div>
+          </div>
+        </article>
 
-    <!-- Double kinetic band: two counter-scrolling display rows with velocity
-         skew and a brick fracture rule drawing from center. Decorative. -->
-    <div class="ticker" data-ticker-stage aria-hidden="true">
-      <p class="ticker__row ticker__row--a" data-ticker="-1">
-        <span>Ouvrir des brèches</span><span class="ticker__hollow">dans la ville</span><span>Ouvrir des brèches</span><span class="ticker__hollow">dans la ville</span><span>Ouvrir des brèches</span><span class="ticker__hollow">dans la ville</span>
-      </p>
-      <div class="ticker__rule" data-ticker-rule></div>
-      <p class="ticker__row ticker__row--b" data-ticker="1">
-        <span class="ticker__hollow">Réfléchir</span><span>Agir</span><span class="ticker__hollow">Promouvoir</span><span>Genève</span><span class="ticker__hollow">Réfléchir</span><span>Agir</span><span class="ticker__hollow">Promouvoir</span><span>Genève</span>
-      </p>
+        <article class="card">
+          <div class="card__visual">
+            <img src="assets/geneve-jonction-confluence.jpg" alt="Aperçu ambiance Piste 3 : La Jonction à Genève" width="1280" height="853">
+          </div>
+          <div class="card__swatch" aria-hidden="true">
+            <span style="background: oklch(0.946 0.007 80);"></span>
+            <span style="background: oklch(0.988 0.005 84);"></span>
+            <span style="background: oklch(0.505 0.165 39);"></span>
+          </div>
+          <div class="card__body">
+            <div>
+              <p class="card__num">Piste 03</p>
+              <h2>Matière &amp; Ville</h2>
+            </div>
+            <p class="card__desc">
+              Un équilibre entre l'univers béton/brique des inspirations initiales et une lecture calme et directe : grande photo urbaine, bande brique pour les statuts et une actualité à la une.
+            </p>
+            <ul class="specs">
+              <li><strong>Typo :</strong> Spectral (serif fine) + Schibsted Grotesk</li>
+              <li><strong>Ambiance :</strong> pierre claire, papier et brique assumée</li>
+              <li><strong>News :</strong> une brève à la une + flux filtrable</li>
+            </ul>
+            <div class="card__cta">
+              <a class="btn" href="v3-matiere/index.html">Ouvrir la Piste 03 →</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
-
-    <!-- ============================== PROJETS ==============================
-         A horizontal gallery driven by the vertical scroll on wide screens with
-         motion; a sticky 3D stacking deck on mobile. -->
-    <section class="works" id="projets" aria-labelledby="works-title" data-gallery>
-      <div class="works__pin">
-        <span class="works__watermark" data-gallery-watermark aria-hidden="true">01</span>
-        <div class="works__track" data-gallery-track tabindex="0" role="group" aria-label="Les projets">
-          <header class="works__intro">
-            <p class="label label--rule" data-reveal>Sur le terrain</p>
-            <h2 class="works__title" id="works-title" data-reveal="mask"><span>Les projets</span></h2>
-            <p class="works__note" data-reveal>
-              <strong>Pistes d'exemples.</strong> Ces quatre fiches illustrent le format de la galerie en attendant les projets réels et les visuels du comité.
-            </p>
-          </header>
-
-          <article class="work work--a" style="--idx: 0">
-            <figure class="work__media breach-frame" data-picture>
-              <img src="assets/geneve-augustins.jpg" alt="La terrasse du kiosque sur la Place des Augustins à Genève" width="1280" height="853" loading="lazy" decoding="async">
-            </figure>
-            <div class="work__body" data-reveal>
-              <p class="label work__meta"><span class="work__num">01</span> Plainpalais · Exemple</p>
-              <h3 class="work__title">Mémoire des Augustins</h3>
-              <p class="work__text">Récits d'habitants, photos de rue et moments partagés pour documenter la vie quotidienne autour de la place.</p>
-              <p class="work__kind">Vie de quartier</p>
-            </div>
-          </article>
-
-          <article class="work work--b" style="--idx: 1">
-            <figure class="work__media breach-frame" data-picture>
-              <img src="assets/geneve-viaduc-jonction.jpg" alt="L'arche en béton du viaduc de la Jonction à Genève, vue depuis la berge" width="1280" height="853" loading="lazy" decoding="async">
-            </figure>
-            <div class="work__body" data-reveal>
-              <p class="label work__meta"><span class="work__num">02</span> Jonction · Exemple</p>
-              <h3 class="work__title">Lieux en attente</h3>
-              <p class="work__text">Réinvestir temporairement des espaces délaissés entre Rhône et Arve pour y faire naître de nouveaux usages collectifs.</p>
-              <p class="work__kind">Urbanisme transitoire</p>
-            </div>
-          </article>
-
-          <article class="work work--c" style="--idx: 2">
-            <figure class="work__media breach-frame" data-picture>
-              <img src="assets/geneve-street-art.jpg" alt="Deux ours dessinés au trait sur une palissade noire et blanche à Genève" width="1280" height="853" loading="lazy" decoding="async">
-            </figure>
-            <div class="work__body" data-reveal>
-              <p class="label work__meta"><span class="work__num">03</span> Espace public · Exemple</p>
-              <h3 class="work__title">Murs ouverts</h3>
-              <p class="work__text">Inviter des artistes dans la rue et ouvrir des ateliers participatifs pour transformer les façades en terrain d'expression.</p>
-              <p class="work__kind">Création &amp; espace public</p>
-            </div>
-          </article>
-
-          <article class="work work--d" style="--idx: 3">
-            <figure class="work__media breach-frame" data-picture>
-              <img src="assets/geneve-usine.jpg" alt="La façade peinte de L'Usine à Genève, couverte de fresques" width="1280" height="853" loading="lazy" decoding="async">
-            </figure>
-            <div class="work__body" data-reveal>
-              <p class="label work__meta"><span class="work__num">04</span> Rencontres · Exemple</p>
-              <h3 class="work__title">Paroles de ville</h3>
-              <p class="work__text">Soirées de discussion ouvertes à tous pour croiser les regards d'artistes, d'habitants et d'acteurs urbains à Genève.</p>
-              <p class="work__kind">Rencontres publiques</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="works__meter" aria-hidden="true">
-          <span class="works__count"><b data-gallery-count>01</b> / 04</span>
-          <span class="works__bar"><i data-gallery-bar></i></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================= PARTICIPER ============================= -->
-    <section class="join" id="participer" aria-labelledby="join-title">
-      <div class="join__wall" aria-hidden="true"></div>
-      <div class="join__inner">
-        <div class="join__intro">
-          <p class="label label--rule" data-reveal>Rejoindre</p>
-          <h2 class="join__title" id="join-title" data-split><span data-split-a>Prendre part</span> <span data-split-b>à La Brèche.</span></h2>
-          <p data-reveal>
-            Que vous habitiez le quartier, créiez en ville ou ayez simplement envie de faire bouger Genève, votre adhésion soutient notre indépendance et nos projets.
-          </p>
-        </div>
-
-        <form class="form" data-demo-form novalidate data-reveal="sheet" data-sheet aria-labelledby="form-title">
-          <h3 class="form__title" id="form-title">Devenir membre</h3>
-          <fieldset class="form__types">
-            <legend>Type d'adhésion</legend>
-            <div class="segmented">
-              <label class="choice"><input type="radio" name="membership" value="actif" checked><span>Membre actif</span></label>
-              <label class="choice"><input type="radio" name="membership" value="sympathisant"><span>Sympathisant</span></label>
-              <label class="choice"><input type="radio" name="membership" value="collectif"><span>Collectif</span></label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="m-name">Prénom et nom</label>
-            <input id="m-name" name="name" type="text" required autocomplete="name" aria-describedby="m-name-error">
-            <p class="field__error" id="m-name-error" data-error-for="name" hidden></p>
-          </div>
-          <div class="field">
-            <label for="m-email">Adresse e-mail</label>
-            <input id="m-email" name="email" type="email" required autocomplete="email" aria-describedby="m-email-error">
-            <p class="field__error" id="m-email-error" data-error-for="email" hidden></p>
-          </div>
-          <div class="field">
-            <label for="m-msg">Un mot pour le comité <span class="field__optional">(facultatif)</span></label>
-            <textarea id="m-msg" name="message" rows="3"></textarea>
-          </div>
-          <button class="btn btn--brick" type="submit" data-magnetic>Envoyer ma demande</button>
-          <p class="form__feedback" data-form-feedback role="status" tabindex="-1" hidden></p>
-        </form>
-
-        <div class="support" data-reveal data-support>
-          <h3 class="form__title">Soutenir l'association</h3>
-          <p>Chaque cotisation et chaque don financent directement les projets culturels et les initiatives de terrain de La Brèche.</p>
-          <div class="support__ways">
-            <figure class="support__qr">
-              <img src="assets/twint-qr-exemple.svg" alt="Code QR TWINT d'exemple, non payable" width="144" height="144" loading="lazy">
-              <figcaption>TWINT · montant libre</figcaption>
-            </figure>
-            <dl class="support__bank">
-              <dt>IBAN</dt>
-              <dd><span id="iban-value">CH00 0000 0000 0000 0000 0</span></dd>
-              <dt>Bénéficiaire</dt>
-              <dd>Association La Brèche, Place des Augustins 3, 1205 Genève</dd>
-            </dl>
-          </div>
-          <button class="btn btn--line" type="button" data-copy="#iban-value" data-copy-status="#iban-status">Copier l'IBAN</button>
-          <p class="support__status" id="iban-status" role="status"></p>
-          <p class="support__note">Maquette&nbsp;: le code QR n'est pas payable et l'IBAN est fictif. Les coordonnées officielles seront ajoutées dès transmission.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- =============================== CONTACT =============================== -->
-  <footer class="contact" id="contact" data-contact>
-    <div class="contact__shade" data-lift aria-hidden="true"></div>
-    <div class="contact__stage" data-lift>
-      <div class="contact__inner">
-        <div class="contact__lead" data-reveal>
-          <h2 class="label label--rule label--on-brick">Contact</h2>
-          <p class="contact__prompt">Une idée de projet, une question ou envie de collaborer&nbsp;? Écrivez-nous.</p>
-          <a class="contact__mail" href="mailto:contact@labrecheasso.ch">contact@labrecheasso.ch</a>
-        </div>
-        <dl class="contact__list" data-reveal>
-          <div>
-            <dt>Adresse</dt>
-            <dd>Place des Augustins 3<br>1205 Genève</dd>
-          </div>
-          <div>
-            <dt>Statut</dt>
-            <dd>Association sans but lucratif<br>IDE CHE-450.169.407</dd>
-          </div>
-        </dl>
-      </div>
-      <div class="contact__mark" role="img" aria-label="La Brèche" data-lift></div>
-      <p class="contact__credits">
-        Photographies&nbsp;: Wikimedia Commons (Plaine de Plainpalais, Place des Augustins&nbsp;: MHM55, CC BY-SA 4.0). Textures du mur&nbsp;: Poly Haven, CC0. Maquette de prévisualisation&nbsp;: projets, code QR et IBAN sont des exemples en attente des contenus définitifs et du logo vectoriel.
-      </p>
+  <footer>
+    <div class="wrap">
+      Maquettes de travail pour l'Association La Brèche (Genève) · Chaque piste peut être affinée ou combinée après échange sur les contenus définitifs.
     </div>
   </footer>
-
-  <script type="module" src="js/app.js"></script>
 </body>
 </html>
