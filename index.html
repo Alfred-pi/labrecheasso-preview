@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Association La Brèche · 3 pistes simplifiées</title>
-  <meta name="description" content="Trois pistes simplifiées autour de l'univers des brèches et murs ouverts pour le site vitrine de l'Association La Brèche à Genève.">
+  <meta name="description" content="Trois pistes graphiques simplifiées autour de la brèche dessinée en SVG pour le site vitrine de l'Association La Brèche à Genève.">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
     :root {
       color-scheme: light;
       --bg: oklch(0.985 0.005 84);
-      --surface: oklch(0.95 0.006 82);
+      --surface: oklch(0.948 0.006 82);
       --card: oklch(0.994 0.003 84);
       --line: oklch(0.855 0.008 76);
       --ink: oklch(0.19 0.009 55);
@@ -38,7 +38,7 @@
     }
     h1, h2, h3, p, ul { margin: 0; padding: 0; }
     ul { list-style: none; }
-    img { display: block; max-width: 100%; height: auto; }
+    img, svg { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
 
     .wrap {
@@ -102,17 +102,11 @@
       overflow: hidden;
     }
     .card__visual {
-      position: relative;
       aspect-ratio: 16 / 10;
       overflow: hidden;
       background: var(--surface);
     }
-    .card__visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .card__visual--right img { object-position: 70% 50%; }
+    .card__visual svg { width: 100%; height: 100%; }
     .card__swatch {
       display: flex;
       height: 7px;
@@ -128,47 +122,24 @@
       gap: 14px;
       padding: 24px;
     }
-    .card__num {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--brick);
-    }
-    .card h2 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
+    .card__num { font-size: 0.8125rem; font-weight: 600; color: var(--brick); }
+    .card h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
     .card__desc { color: var(--muted); }
 
     .specs {
-      margin-top: 4px;
-      padding-top: 14px;
+      margin-top: 4px; padding-top: 14px;
       border-top: 1px solid var(--line);
-      display: grid;
-      gap: 8px;
-      font-size: 0.9rem;
+      display: grid; gap: 8px; font-size: 0.9rem;
     }
     .specs li { color: var(--muted); }
     .specs strong { color: var(--ink); font-weight: 600; }
 
-    .card__cta {
-      margin-top: auto;
-      padding-top: 10px;
-    }
+    .card__cta { margin-top: auto; padding-top: 10px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 6px;
-      background: var(--brick);
-      color: var(--cream);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9375rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 100%; min-height: 44px; padding: 0 18px; border-radius: 6px;
+      background: var(--brick); color: var(--cream);
+      text-decoration: none; font-weight: 600; font-size: 0.9375rem;
       transition: background-color 0.2s ease;
     }
     .btn:hover { background: var(--brick-hover); }
@@ -185,12 +156,12 @@
   <header>
     <div class="wrap">
       <img class="brand" src="assets/brand/logo-lettres-brique.svg" alt="La Brèche" width="146" height="39">
-      <h1>Trois pistes simplifiées autour des brèches et matières</h1>
+      <h1>Trois pistes simplifiées, dessinées autour de la brèche</h1>
       <p class="intro">
-        Ces trois propositions gardent l'univers de vos inspirations (murs de béton, fissures, briques et vie qui perce) dans des mises en page calmes, directes et sans effets complexes, en intégrant l'ensemble de vos premiers retours.
+        Même esprit graphique que la première piste (murs, fissures, briques et ouverture sur Genève), mais entièrement repensé en dessin SVG léger et fluide, sans 3D ni effets complexes, en intégrant l'ensemble de vos premiers retours.
       </p>
       <ul class="changes" aria-label="Retours intégrés dans les trois pistes">
-        <li>Photos de brèches, fissures et briques</li>
+        <li>Brèches dessinées en SVG (sans 3D lourde)</li>
         <li>Onglet News (membres, événements, projets)</li>
         <li>Aucun mot souligné dans le texte</li>
         <li>Suppression du bandeau défilant des verbes</li>
@@ -205,84 +176,141 @@
       <div class="grid">
         <article class="card">
           <div class="card__visual">
-            <img src="assets/breche-beton-lierre.jpg" alt="Lierre poussant dans une fissure verticale d'un mur de béton" width="1280" height="938">
+            <svg viewBox="0 0 360 225" role="img" aria-label="Aperçu graphique Piste 1 : brèche organique en briques ouvrant sur Place des Augustins">
+              <defs>
+                <clipPath id="hub-lip1">
+                  <path d="M298 112 L316 128 L320 148 L314 166 L316 186 L296 196 L278 206 L242 196 L220 192 L204 196 L186 184 L172 182 L154 194 L138 192 L126 182 L106 182 L90 174 L86 158 L62 152 L58 138 L40 124 L38 108 L36 90 L30 70 L60 62 L66 46 L92 42 L100 30 L110 14 L128 6 L150 8 L168 0 L188 6 L204 24 L214 36 L236 30 L246 42 L256 52 L274 56 L282 68 L302 78 L300 94 Z"/>
+                </clipPath>
+                <clipPath id="hub-win1">
+                  <path d="M272 114 L284 126 L286 140 L292 156 L290 172 L274 180 L258 188 L228 178 L212 178 L200 180 L184 170 L174 168 L160 178 L148 174 L140 164 L124 164 L108 162 L110 148 L86 146 L84 134 L76 122 L66 110 L74 98 L58 80 L84 74 L94 64 L110 58 L118 48 L128 40 L140 28 L158 34 L172 20 L188 28 L200 40 L208 56 L224 50 L232 58 L240 66 L252 72 L264 78 L280 86 L272 100 Z"/>
+                </clipPath>
+              </defs>
+              <rect width="360" height="225" fill="#dad6ce"/>
+              <g fill="#35312c" fill-opacity="0.6">
+                <path d="M314 166 L336 176 L354 182 L336 174 L315 164 Z"/>
+                <path d="M90 174 L68 188 L42 198 L69 190 L92 176 Z"/>
+                <path d="M60 62 L36 52 L16 44 L36 54 L60 64 Z"/>
+                <path d="M274 56 L300 44 L334 34 L300 42 L273 54 Z"/>
+              </g>
+              <g clip-path="url(#hub-lip1)"><image href="assets/brique-couleur.webp" x="20" y="0" width="315" height="218" preserveAspectRatio="xMidYMid slice"/></g>
+              <g clip-path="url(#hub-win1)"><image href="assets/geneve-augustins.jpg" x="50" y="16" width="256" height="184" preserveAspectRatio="xMidYMid slice"/></g>
+            </svg>
           </div>
           <div class="card__swatch" aria-hidden="true">
-            <span style="background: oklch(0.948 0.007 82);"></span>
-            <span style="background: oklch(0.53 0.165 39);"></span>
-            <span style="background: oklch(0.30 0.05 148);"></span>
+            <span style="background: oklch(0.922 0.006 82);"></span>
+            <span style="background: oklch(0.988 0.005 84);"></span>
+            <span style="background: oklch(0.525 0.168 39);"></span>
           </div>
           <div class="card__body">
             <div>
               <p class="card__num">Piste 01</p>
-              <h2>Fissure &amp; Vie</h2>
+              <h2>La Brèche Ouverte</h2>
             </div>
             <p class="card__desc">
-              La plus chaleureuse et associative (esprit Les Jardins de Cocagne) : le béton fendu par la végétation et la brique, News en tête de page et démarches en accordéon numéroté.
+              L'héritière directe et simplifiée du premier Mur : brèches organiques découpées en SVG révélant la matière brique et Genève, fissures effilées et démarches en accordéon.
             </p>
             <ul class="specs">
               <li><strong>Typo :</strong> Bricolage Grotesque + Onest</li>
-              <li><strong>Ambiance :</strong> pierre douce, brique et vert lierre</li>
-              <li><strong>News :</strong> cartes filtrables par thème</li>
+              <li><strong>Concept SVG :</strong> brèches organiques + bord de crépi</li>
+              <li><strong>News :</strong> cartes filtrables en tête de page</li>
             </ul>
             <div class="card__cta">
-              <a class="btn" href="v1-fissure/index.html">Ouvrir la Piste 01 →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card__visual card__visual--right">
-            <img src="assets/breche-mur-plainpalais.jpg" alt="Mur de crépi fissuré et briques ouvertes sur la Plaine de Plainpalais" width="1600" height="1000">
-          </div>
-          <div class="card__swatch" aria-hidden="true">
-            <span style="background: oklch(0.99 0.004 85);"></span>
-            <span style="background: oklch(0.84 0.006 82);"></span>
-            <span style="background: oklch(0.53 0.172 40);"></span>
-          </div>
-          <div class="card__body">
-            <div>
-              <p class="card__num">Piste 02</p>
-              <h2>Brèche sur Genève</h2>
-            </div>
-            <p class="card__desc">
-              L'image forte du mur ouvert sur Plainpalais en bannière fixe et calme (zéro WebGL ni scroll piégé), suivie de la sobriété de votre maquette PDF : statuts en brique, agenda News et contact en tableau.
-            </p>
-            <ul class="specs">
-              <li><strong>Typo :</strong> Hanken Grotesk (mono-famille ouverte)</li>
-              <li><strong>Ambiance :</strong> ivoire, crépi clair et brique précise</li>
-              <li><strong>News :</strong> liste chronologique façon agenda culturel</li>
-            </ul>
-            <div class="card__cta">
-              <a class="btn" href="v2-breche/index.html">Ouvrir la Piste 02 →</a>
+              <a class="btn" href="v1-ouverture/index.html">Ouvrir la Piste 01 →</a>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="card__visual">
-            <img src="assets/breche-ardoise-brique.jpg" alt="Mur d'enduit gris fissuré laissant apparaître des briques rouges" width="1280" height="853">
+            <svg viewBox="0 0 360 225" role="img" aria-label="Aperçu graphique Piste 2 : plaques minérales fendues en diagonale révélant tranche brique et Plainpalais">
+              <defs>
+                <clipPath id="hub-win2">
+                  <path d="M220 0 L264 0 L248 44 L258 72 L226 116 L234 142 L186 190 L172 225 L100 225 L118 180 L106 156 L146 104 L136 80 L188 34 L200 0 Z"/>
+                </clipPath>
+              </defs>
+              <rect width="360" height="225" fill="#231c17"/>
+              <g clip-path="url(#hub-win2)"><image href="assets/plaine-de-plainpalais.webp" x="84" y="0" width="196" height="225" preserveAspectRatio="xMidYMid slice"/></g>
+              <path d="M200 0 L216 0 L204 36 L154 82 L164 106 L124 158 L136 182 L118 225 L100 225 L118 180 L106 156 L146 104 L136 80 L188 34 Z" fill="#c84e0a"/>
+              <path d="M0 0 L200 0 L188 34 L136 80 L146 104 L106 156 L118 180 L100 225 L0 225 Z" fill="#dedad2"/>
+              <path d="M264 0 L360 0 L360 225 L172 225 L186 190 L234 142 L226 116 L258 72 L248 44 Z" fill="#d4d0c7"/>
+              <g fill="#3a352f" fill-opacity="0.58">
+                <path d="M136 79 L98 68 L62 74 L99 70 L137 81 Z"/>
+                <path d="M226 115 L264 106 L300 112 L264 108 L227 117 Z"/>
+              </g>
+            </svg>
           </div>
           <div class="card__swatch" aria-hidden="true">
-            <span style="background: oklch(0.935 0.006 82);"></span>
+            <span style="background: oklch(0.99 0.004 85);"></span>
+            <span style="background: oklch(0.958 0.005 80);"></span>
+            <span style="background: oklch(0.53 0.172 40);"></span>
+          </div>
+          <div class="card__body">
+            <div>
+              <p class="card__num">Piste 02</p>
+              <h2>La Faille</h2>
+            </div>
+            <p class="card__desc">
+              L'épure suisse fidèle à votre maquette PDF, traversée par une faille diagonale épurée (en écho à l'accent du logo LA BRÈCHE) et prolongée par de fins filets de fracture brique.
+            </p>
+            <ul class="specs">
+              <li><strong>Typo :</strong> Hanken Grotesk (mono-famille ouverte)</li>
+              <li><strong>Concept SVG :</strong> faille diagonale + filets de fracture</li>
+              <li><strong>News :</strong> liste chronologique façon agenda culturel</li>
+            </ul>
+            <div class="card__cta">
+              <a class="btn" href="v2-faille/index.html">Ouvrir la Piste 02 →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__visual">
+            <svg viewBox="0 0 360 225" role="img" aria-label="Aperçu graphique Piste 3 : plan de coupe architectural hachuré ouvrant sur Plainpalais">
+              <defs>
+                <pattern id="hub-hatch3" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="9" height="9" fill="#ebd5c4"/>
+                  <line x1="0" y1="0" x2="0" y2="9" stroke="#b94709" stroke-width="1.2" stroke-opacity="0.78"/>
+                </pattern>
+                <clipPath id="hub-lip3">
+                  <path d="M74 22 H286 V42 H304 V142 H288 V176 H266 V198 H94 V176 H74 V142 H58 V42 H74 Z"/>
+                </clipPath>
+                <clipPath id="hub-win3">
+                  <path d="M98 42 H262 V62 H276 V136 H262 V176 H98 V136 H84 V62 H98 Z"/>
+                </clipPath>
+              </defs>
+              <rect width="360" height="225" fill="#dfdcd4"/>
+              <g stroke="#6b665d" stroke-opacity="0.38" stroke-width="0.9">
+                <line x1="16" y1="22" x2="344" y2="22" stroke-dasharray="3 4"/>
+                <line x1="16" y1="198" x2="344" y2="198" stroke-dasharray="3 4"/>
+                <line x1="32" y1="10" x2="32" y2="215"/>
+                <line x1="328" y1="10" x2="328" y2="215"/>
+              </g>
+              <g clip-path="url(#hub-lip3)"><rect x="50" y="18" width="260" height="186" fill="url(#hub-hatch3)"/></g>
+              <g clip-path="url(#hub-win3)"><image href="assets/plaine-de-plainpalais.webp" x="80" y="38" width="200" height="142" preserveAspectRatio="xMidYMid slice"/></g>
+              <path d="M74 22 H286 V42 H304 V142 H288 V176 H266 V198 H94 V176 H74 V142 H58 V42 H74 Z" fill="none" stroke="#9e3b08" stroke-width="1.2"/>
+              <path d="M98 42 H262 V62 H276 V136 H262 V176 H98 V136 H84 V62 H98 Z" fill="none" stroke="#2c2520" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="card__swatch" aria-hidden="true">
+            <span style="background: oklch(0.938 0.006 82);"></span>
             <span style="background: oklch(0.988 0.005 84);"></span>
             <span style="background: oklch(0.50 0.165 39);"></span>
           </div>
           <div class="card__body">
             <div>
               <p class="card__num">Piste 03</p>
-              <h2>Béton &amp; Brique</h2>
+              <h2>Strates &amp; Coupe</h2>
             </div>
             <p class="card__desc">
-              La plus architecturale et matière : diptyque de murs fissurés sur brique en ouverture, légère trame de crépi, bande brique assumée pour les statuts et une actualité à la une.
+              Une approche atelier d'urbanisme suisse : plan de coupe hachuré ouvrant sur Plainpalais, trois schémas SVG dessinés au trait pour les piliers et joints maçonnés.
             </p>
             <ul class="specs">
               <li><strong>Typo :</strong> Spectral (serif fine) + Schibsted Grotesk</li>
-              <li><strong>Ambiance :</strong> béton clair texturé, papier et brique franche</li>
+              <li><strong>Concept SVG :</strong> plan de coupe hachuré + 3 schémas</li>
               <li><strong>News :</strong> une brève à la une + flux filtrable</li>
             </ul>
             <div class="card__cta">
-              <a class="btn" href="v3-beton/index.html">Ouvrir la Piste 03 →</a>
+              <a class="btn" href="v3-strates/index.html">Ouvrir la Piste 03 →</a>
             </div>
           </div>
         </article>
