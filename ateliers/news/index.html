@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Essayer les News · La Brèche</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+@font-face{font-family:Quartier;src:url(../assets/albertsans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+main{--width:740px;padding-block:32px}
+h1{font-size:clamp(34px,5vw,52px);margin-top:44px}
+#rows{grid-column:1/-1}
+fieldset{border:0;border-top:1px solid var(--rule);margin:0;padding:24px 0;min-width:0}
+label+label{display:block;margin-block:16px}
+button{border:0;padding:12px 0;background:transparent;font:inherit;cursor:pointer;color:var(--brick)}
+form{display:block}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#status{display:block;color:var(--brick);font-weight:650;margin-top:18px}
+footer{margin-top:48px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a href="../">← Les dix propositions</a>
+<h1>Essayer les News</h1>
+<p>Modifiez les annonces et enregistrez pour voir le résultat sur les dix pages. Vos essais restent dans ce navigateur. Rien n’est publié.</p>
+<noscript>Activez JavaScript pour essayer l’éditeur.</noscript>
+<form>
+<div class="tools"><button type="button" id="add">+ Ajouter une News</button><button class="action" id="save" disabled>Enregistrer l’aperçu</button></div>
+<output id="status" aria-live="polite"></output>
+<div id="rows"></div>
+</form>
+<template><fieldset>
+<label>Titre<input required maxlength="100" pattern=".*\S.*"></label>
+<label>Texte<textarea required maxlength="650" rows="3"></textarea></label>
+<button type="button">Retirer cette annonce</button>
+</fieldset></template>
+<footer><button id="reset">Rétablir les exemples</button><button id="download">Télécharger les annonces (.json)</button><a href="../01/#news">Voir la première page →</a></footer>
+</main>
+<script src="../preview.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
