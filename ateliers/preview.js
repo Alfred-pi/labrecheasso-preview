@@ -1,4 +1,4 @@
-// No network requests. News drafts are shared by the ten previews on this device.
+// No network requests. News drafts are shared by all previews on this device.
 const key = "labreche.ateliers.news.v1";
 function loadDraft() {
   try {
