@@ -3,402 +3,162 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>La Brèche · Piste 1 : Le Mur Calme</title>
+  <title>La Brèche · Piste 1 : Le mur</title>
   <meta name="description" content="Association La Brèche à Genève : réfléchir, agir et promouvoir des dynamiques sociales et culturelles dans la perspective d'un développement urbain durable.">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-  <section class="wall-hero" id="top" aria-label="Introduction">
-    <header class="header">
-      <div class="frame header__inner">
-        <a class="brand" href="#top" aria-label="Association La Brèche, accueil">
-          <img src="../assets/brand/logo-lettres-encre.svg" alt="La Brèche" width="136" height="36">
-        </a>
+  <div class="hero" id="top">
+    <img class="hero__wall" src="../assets/mur-ouvert.jpg" width="1600" height="1000" fetchpriority="high"
+         alt="Un mur de crépi gris percé d'une brèche : derrière la brique apparaît la Plaine de Plainpalais, à Genève.">
 
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-v1" data-menu-toggle>
-          <span data-menu-label>Menu</span>
-        </button>
-
-        <nav class="nav" id="nav-v1" aria-label="Navigation principale" data-menu>
-          <ul class="nav__list">
-            <li><a href="#news">News</a></li>
-            <li><a href="#association">L'association</a></li>
-            <li><a href="#projets">Projets</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-          <a class="nav__join" href="#participer">Adhérer <span aria-hidden="true">→</span></a>
-        </nav>
-      </div>
+    <header class="top wrap">
+      <a class="brand" href="#top" aria-label="La Brèche, retour en haut de page">
+        <img src="../assets/brand/logo-lettres-encre.svg" alt="La Brèche" width="152" height="41">
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#association">L'association</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#projets">Les projets</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--ink top__cta" href="#contact">Devenir membre</a>
     </header>
 
-    <div class="frame wall-hero__content">
-      <div class="wall-hero__copy">
-        <p class="wall-hero__place">Genève · Place des Augustins</p>
-        <h1>Ouvrir des <em>brèches</em> dans la ville.</h1>
-        <p class="wall-hero__lead">
-          À Genève, La Brèche rassemble habitants, artistes et partenaires pour faire naître des dynamiques sociales et culturelles durables.
-        </p>
-        <div class="wall-hero__actions">
-          <a class="btn btn--brick" href="#participer">Devenir membre</a>
-          <a class="link-quiet" href="#news">Voir les news <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <p class="wall-hero__caption" aria-hidden="true">Plaine de Plainpalais · Genève</p>
+    <div class="wrap hero__text">
+      <p class="kicker">Association · Genève</p>
+      <h1>Ouvrir des brèches dans la ville.</h1>
+      <p class="lead">La Brèche réunit habitants, artistes et partenaires autour de projets sociaux et culturels, pour une ville plus durable.</p>
+      <a class="btn btn--brick" href="#association">Découvrir l'association</a>
     </div>
-
-    <figure class="wall-hero__mobile-img">
-      <img src="../assets/mur-ouvert.jpg" alt="Mur crépi ouvert sur des briques anciennes et la Plaine de Plainpalais à Genève" width="1600" height="1000">
-    </figure>
-  </section>
+  </div>
 
   <main id="contenu">
-    <section class="section section--paper" id="news" aria-labelledby="news-title" data-news-root>
-      <div class="frame editorial">
-        <div class="editorial__rail" aria-hidden="true">
-          <span class="rail-num">01</span>
-          <svg class="rail-crack" viewBox="0 0 24 220" fill="none">
-            <path d="M12 0 L13 28 L9 54 L14 82 L10 116 L15 148 L11 182 L12 220" stroke="var(--brick)" stroke-width="1.35" stroke-opacity="0.72"/>
-            <path d="M9 54 L3 68" stroke="var(--brick)" stroke-width="0.9" stroke-opacity="0.5"/>
-            <path d="M15 148 L21 162" stroke="var(--brick)" stroke-width="0.9" stroke-opacity="0.5"/>
-          </svg>
-        </div>
-
-        <div class="editorial__main">
-          <div class="section-head">
-            <div>
-              <h2 id="news-title">News de l'association</h2>
-              <p class="section-intro">
-                Recherche de nouveaux membres, rendez-vous de quartier et avancées des projets en cours.
-              </p>
-            </div>
-            <div class="tabs" role="group" aria-label="Filtrer les nouvelles par catégorie">
-              <button type="button" class="tab" data-news-filter="toutes" aria-pressed="true">Toutes</button>
-              <button type="button" class="tab" data-news-filter="membres" aria-pressed="false">Membres</button>
-              <button type="button" class="tab" data-news-filter="evenements" aria-pressed="false">Événements</button>
-              <button type="button" class="tab" data-news-filter="projets" aria-pressed="false">Projets</button>
-            </div>
-          </div>
-
-          <p class="sr-only" aria-live="polite" data-news-status></p>
-
-          <div class="ledger" data-fade>
-            <article class="ledger__row" data-news-item data-category="membres">
-              <div class="ledger__meta">
-                <span class="ledger__cat">Nouveaux membres</span>
-                <time datetime="2026-12-10">Décembre 2026</time>
-              </div>
-              <h3>Rejoignez le comité et les groupes de travail</h3>
-              <div class="ledger__body">
-                <p>
-                  L'association accueille toute personne motivée par la vie de quartier, la culture ou l'organisation de rencontres locales à Genève. Aucun prérequis, juste l'envie de faire ensemble.
-                </p>
-                <a class="action-link" href="#participer">Remplir le formulaire d'adhésion <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-
-            <article class="ledger__row" data-news-item data-category="evenements">
-              <div class="ledger__meta">
-                <span class="ledger__cat">Événement</span>
-                <time datetime="2026-12-18">À venir</time>
-              </div>
-              <h3>Rencontre ouverte à Plainpalais</h3>
-              <div class="ledger__body">
-                <p>
-                  Un moment simple autour d'un verre pour présenter La Brèche, échanger sur les envies du quartier et lancer les premières idées de l'année.
-                </p>
-                <p class="ledger__hint">Date et lieu à confirmer · Exemple d'annonce</p>
-              </div>
-            </article>
-
-            <article class="ledger__row" data-news-item data-category="projets">
-              <div class="ledger__meta">
-                <span class="ledger__cat">Avancement de projet</span>
-                <time datetime="2026-11-28">En cours</time>
-              </div>
-              <h3>Premiers repérages entre Augustins et La Jonction</h3>
-              <div class="ledger__body">
-                <p>
-                  Le comité recense les lieux et partenaires genevois prêts à accueillir des interventions artistiques et des rencontres publiques en 2027.
-                </p>
-                <a class="action-link" href="#projets">Découvrir les pistes de projets <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-          </div>
-
-          <p class="example-note">
-            Exemples de nouvelles en attendant les contenus fournis par le comité. Chaque entrée peut être ajoutée ou modifiée librement.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--warm" id="association" aria-labelledby="about-title">
-      <div class="frame editorial">
-        <div class="editorial__rail" aria-hidden="true">
-          <span class="rail-num">02</span>
-          <svg class="rail-crack" viewBox="0 0 24 220" fill="none">
-            <path d="M12 0 L10 38 L15 74 L9 112 L14 156 L11 190 L12 220" stroke="var(--brick)" stroke-width="1.35" stroke-opacity="0.72"/>
-            <path d="M15 74 L22 88" stroke="var(--brick)" stroke-width="0.9" stroke-opacity="0.5"/>
-          </svg>
-        </div>
-
-        <div class="editorial__main" data-fade>
-          <p class="section-tag" id="about-title">L'association</p>
-
-          <blockquote class="statute">
-            <p>
-              « Elle a pour but de <em>réfléchir</em>, d'<em>agir</em> et de <em>promouvoir</em> des dynamiques sociales et culturelles dans la perspective d'un développement urbain durable. »
-            </p>
-            <footer>Extrait des statuts · Association La Brèche, Genève</footer>
-          </blockquote>
-
-          <div class="about-spread">
-            <div class="about-spread__text">
-              <p class="lead-copy">
-                La Brèche considère l'expression artistique et culturelle comme un vecteur essentiel de communication, de lien social et de cohésion urbaine.
-              </p>
-              <p>
-                Basée à la Place des Augustins, l'association réunit habitantes, habitants, artistes et partenaires locaux autour d'actions concrètes dans les quartiers genevois.
-              </p>
-
-              <dl class="facts">
-                <div><dt>Siège</dt><dd>Place des Augustins 3, 1205 Genève</dd></div>
-                <div><dt>Statut</dt><dd>Association sans but lucratif</dd></div>
-                <div><dt>Comité</dt><dd>Arthur Modoianu, Myriam Abourousse, Patricia Leoz</dd></div>
-                <div><dt>IDE</dt><dd>CHE-450.169.407</dd></div>
-              </dl>
-            </div>
-
-            <div class="about-spread__side">
-              <figure class="clean-photo">
-                <img src="../assets/geneve-jonction-confluence.jpg" alt="La pointe de la Jonction à Genève où se rejoignent le Rhône et l'Arve" width="1280" height="853" loading="lazy">
-                <figcaption>Confluence du Rhône et de l'Arve, La Jonction</figcaption>
-              </figure>
-
-              <ol class="pillars">
-                <li>
-                  <span>01</span>
-                  <div>
-                    <h3>Réfléchir</h3>
-                    <p>Observer les quartiers genevois, écouter leurs usages et imaginer d'autres façons d'habiter la ville durablement.</p>
-                  </div>
-                </li>
-                <li>
-                  <span>02</span>
-                  <div>
-                    <h3>Agir</h3>
-                    <p>Passer de l'idée au terrain par des initiatives collectives, des ateliers ouverts et des rencontres de quartier.</p>
-                  </div>
-                </li>
-                <li>
-                  <span>03</span>
-                  <div>
-                    <h3>Promouvoir</h3>
-                    <p>Donner place et visibilité à la création artistique et culturelle dans la vie commune.</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
+    <div class="cast">
+      <section class="sec sec--torn-bottom" id="association" aria-labelledby="t-association" style="--tear: polygon(0 0, 100% 0, 100.00% calc(100% - 25.0px), 98.45% calc(100% - 25.0px), 97.46% calc(100% - 25.7px), 95.59% calc(100% - 26.4px), 93.26% calc(100% - 30.0px), 91.72% calc(100% - 30.0px), 90.52% calc(100% - 29.4px), 88.40% calc(100% - 27.8px), 86.14% calc(100% - 24.1px), 84.71% calc(100% - 21.5px), 84.01% calc(100% - 14.5px), 82.03% calc(100% - 21.0px), 80.95% calc(100% - 25.9px), 78.71% calc(100% - 22.6px), 77.04% calc(100% - 15.4px), 75.03% calc(100% - 16.9px), 73.63% calc(100% - 26.9px), 71.28% calc(100% - 21.4px), 69.50% calc(100% - 13.4px), 69.00% calc(100% - 13.3px), 66.83% calc(100% - 10.8px), 65.67% calc(100% - 9.9px), 65.16% calc(100% - 12.0px), 63.64% calc(100% - 9.7px), 62.88% calc(100% - 4.3px), 61.99% calc(100% - 0.3px), 60.73% calc(100% - 0.8px), 59.11% calc(100% - 12.4px), 57.17% calc(100% - 18.6px), 55.21% calc(100% - 30.0px), 53.07% calc(100% - 30.0px), 52.39% calc(100% - 30.0px), 50.51% calc(100% - 25.1px), 48.60% calc(100% - 28.4px), 47.22% calc(100% - 28.8px), 45.19% calc(100% - 21.3px), 43.86% calc(100% - 13.7px), 42.69% calc(100% - 22.0px), 40.99% calc(100% - 20.5px), 39.70% calc(100% - 19.0px), 37.39% calc(100% - 27.7px), 36.66% calc(100% - 4.0px), 34.59% calc(100% - 5.6px), 33.45% calc(100% - 10.0px), 32.56% calc(100% - 14.4px), 31.47% calc(100% - 12.2px), 30.82% calc(100% - 12.1px), 29.22% calc(100% - 22.4px), 26.95% calc(100% - 12.0px), 24.72% calc(100% - 18.6px), 23.61% calc(100% - 12.6px), 23.06% calc(100% - 12.6px), 21.57% calc(100% - 15.4px), 19.83% calc(100% - 26.8px), 17.81% calc(100% - 20.0px), 17.00% calc(100% - 20.4px), 15.31% calc(100% - 21.1px), 13.05% calc(100% - 30.0px), 11.18% calc(100% - 30.0px), 10.33% calc(100% - 29.0px), 8.69% calc(100% - 24.2px), 7.16% calc(100% - 27.7px), 6.14% calc(100% - 24.4px), 5.63% calc(100% - 15.2px), 4.11% calc(100% - 13.8px), 3.03% calc(100% - 12.3px), 0.89% calc(100% - 16.2px), 0.00% calc(100% - 14.0px))">
+        <div class="wrap cols" data-fade>
+          <h2 class="label" id="t-association">L'association</h2>
+          <div class="cols__main">
+            <p class="statement">Elle a pour but de réfléchir, d'agir et de promouvoir des dynamiques sociales et culturelles dans la perspective d'un développement urbain durable.</p>
+            <p class="source">Extrait des statuts</p>
+            <p class="body">La Brèche considère l'expression artistique et culturelle comme un vecteur essentiel de communication, de lien social et de cohésion urbaine.</p>
           </div>
         </div>
-      </div>
-    </section>
+        <svg class="fissures fissures--up" viewBox="0 0 1200 240" aria-hidden="true"><path d="M150.7 231.4 L144.5 224.8 L140.5 222.2 L136.5 219.5 L125.3 196 L111.5 166.1 L106 151.8 L104.6 147.6 L108 136.2 L108.2 121 L110 112 L110 112 L108 121 L107.6 136.2 L104 147.5 L105.4 152.1 L110.7 166.5 L124.3 196.5 L135.4 220.1 L139.7 223.4 L143.4 226 L149.3 232.6 Z M106.1 152.1 L107 149.6 L108.1 147.2 L108.8 144.5 L109.1 142.7 L109.8 140.8 L110.7 139.2 L115.3 135.2 L117.3 132.8 L120.4 130 L124.9 125.9 L124.9 125.9 L120.3 130 L117.2 132.7 L115.2 135.1 L110.6 139.1 L109.5 140.7 L108.7 142.5 L108.3 144.4 L107.5 146.9 L106.3 149.3 L105.3 151.8 Z M107.1 149.3 L106.9 149.1 L106.8 148.8 L106.6 148.5 L106.2 146.7 L105.8 145.7 L105.3 145.1 L104.8 144.7 L104 143.3 L103.6 143.1 L102.8 142.5 L102.8 142.5 L103.5 143.1 L103.9 143.3 L104.6 144.8 L105.1 145.3 L105.5 145.8 L105.8 146.8 L106.2 148.6 L106.3 148.9 L106.2 149.3 L106.2 149.6 Z M140.4 222.7 L138.1 215.4 L137.7 213.6 L143 209.2 L143.8 207.4 L143.4 206.2 L141.9 203.2 L140.6 201 L138.9 199.4 L137.4 196.5 L135.9 193.4 L135.9 193.4 L137.4 196.5 L138.8 199.5 L140.4 201.1 L141.7 203.3 L143.1 206.3 L143.4 207.3 L142.6 208.8 L137.2 213.3 L137.6 215.5 L139.8 222.9 Z M561 232.5 L565.3 224 L567.8 218.1 L573.1 198.9 L585.8 163.5 L596 154.1 L602.8 147.1 L606.6 140.4 L609.8 131.9 L616.2 116 L620 102 L620 102 L616.1 116 L609.6 131.8 L606.1 140.2 L602.2 146.7 L595.4 153.5 L584.8 162.9 L571.7 198.5 L566.2 217.6 L563.6 223.1 L559 231.5 Z M567.3 217.7 L565.1 213.3 L564.2 210.9 L563.9 209.7 L563.1 207.1 L562.9 206.3 L564.1 204.8 L563.2 201.6 L563 199.5 L564.4 196.8 L564.6 195.3 L564.6 195.3 L564.3 196.8 L562.9 199.4 L563.1 201.6 L563.9 204.8 L562.7 206.2 L562.8 207.2 L563.6 209.8 L563.8 211 L564.5 213.5 L566.7 218 Z M565.1 213.6 L565.3 213.2 L565.2 212.9 L565.1 212.5 L564.9 211.8 L564.9 211.6 L565 211.2 L565.1 211.1 L565.3 210.5 L565.3 210.3 L565.4 210 L565.4 210 L565.3 210.3 L565.2 210.4 L564.9 211 L564.8 211.1 L564.6 211.5 L564.6 211.9 L564.7 212.6 L564.7 213 L564.7 213 L564.5 213.2 Z M585.4 163.6 L588.2 163 L589.5 162 L593.7 159.6 L597.5 157.3 L598.8 156.8 L599.4 155.9 L600.2 153.2 L601.4 152 L605.7 148.7 L607 147.4 L607 147.4 L605.7 148.6 L601.3 151.9 L599.9 153.1 L599.1 155.7 L598.6 156.5 L597.4 156.9 L593.4 159.2 L589.2 161.5 L587.9 162.3 L585.2 162.8 Z M660.8 231.8 L654.1 210.3 L646 204.5 L639.8 199.7 L625.8 189.5 L619.8 182.2 L609.4 170 L604.2 159.3 L599.3 152.5 L595.6 148.4 L590 142 L590 142 L595.5 148.6 L599 152.8 L603.7 159.6 L608.8 170.4 L619.2 182.8 L625.1 190.2 L639.2 200.6 L645.3 205.5 L652.9 210.9 L659.2 232.2 Z M604 159.3 L601.5 158.6 L593.7 158.1 L591.1 156.1 L589.8 153.9 L589.2 153.2 L587.2 151 L585.7 149.1 L581.4 146.5 L578.5 145.4 L574.9 143.6 L574.9 143.6 L578.5 145.5 L581.3 146.6 L585.5 149.2 L587 151.1 L588.9 153.4 L589.5 154.2 L590.7 156.4 L593.6 158.6 L601.5 159 L603.9 159.6 Z M654 210.4 L653.6 209.8 L653.3 209.2 L653.6 205.2 L654.1 202.6 L654.2 201.1 L654.8 199.2 L656.9 194.6 L659.3 183.8 L659.8 180.5 L659.8 176.4 L659.8 176.4 L659.7 180.5 L659.2 183.8 L656.9 194.6 L654.7 199.1 L654 201 L653.9 202.6 L653.3 205.2 L652.8 209.1 L652.9 210 L653 210.7 Z M653.5 209.5 L653.4 209.5 L653.2 209.4 L652.8 209.1 L652 208.6 L651.3 208.8 L651 208.7 L649.6 209.1 L648.2 208.7 L647.7 208.3 L647.5 208 L647.5 208 L647.7 208.4 L648.2 208.7 L649.6 209.2 L651 208.9 L651.3 209 L651.9 209 L652.4 209.6 L652.7 209.9 L652.9 210.1 L653.1 210.3 Z M1030.5 232.2 L1035.3 221.4 L1041.1 193.6 L1044.6 176.3 L1044.6 168.4 L1047.3 161 L1054.9 143.8 L1053.1 126.7 L1059 105.1 L1059.3 99.6 L1060 92 L1060 92 L1059.2 99.6 L1058.6 105 L1052.3 126.6 L1053.9 143.6 L1046.3 160.7 L1043.8 168.3 L1043.7 176.2 L1040.2 193.4 L1034.4 221.1 L1029.5 231.8 Z M1035.1 221.3 L1035.5 219.2 L1033.7 216.1 L1032.9 214.4 L1032.2 213 L1028.9 207.4 L1028.7 205.1 L1027.3 202.9 L1026.8 202 L1026.4 200.2 L1025.7 199.2 L1025.7 199.2 L1026.3 200.3 L1026.7 202.1 L1027.2 203 L1028.5 205.1 L1028.6 207.5 L1031.7 213.2 L1032.3 214.6 L1033.2 216.4 L1035 219.4 L1034.6 221.2 Z M1032.2 213.2 L1032.4 212.8 L1032.5 212.4 L1032.5 212.2 L1032.6 211.8 L1032.7 211 L1032.8 209.5 L1032.8 209.3 L1032.8 208.1 L1032.5 207.5 L1032.4 207.2 L1032.4 207.2 L1032.4 207.5 L1032.6 208.1 L1032.6 209.3 L1032.5 209.5 L1032.3 210.9 L1032.1 211.7 L1032 212 L1031.9 212.3 L1031.9 212.6 L1031.7 213 Z M1054.4 143.9 L1055.7 144.3 L1061.9 142.3 L1064.2 142.4 L1067.3 141.6 L1070.2 142 L1074.9 141.9 L1081.2 140.3 L1083.2 139.3 L1087.8 138 L1090.3 137.2 L1090.3 137.2 L1087.8 138 L1083.1 139.2 L1081.2 140.1 L1074.9 141.7 L1070.2 141.6 L1067.3 141.1 L1064.1 141.8 L1061.7 141.8 L1055.6 143.8 L1054.5 143.5 Z" fill="#f6f4ee" opacity=".7" transform="translate(1.1 1.3)"/><path d="M150.7 231.4 L144.5 224.8 L140.5 222.2 L136.5 219.5 L125.3 196 L111.5 166.1 L106 151.8 L104.6 147.6 L108 136.2 L108.2 121 L110 112 L110 112 L108 121 L107.6 136.2 L104 147.5 L105.4 152.1 L110.7 166.5 L124.3 196.5 L135.4 220.1 L139.7 223.4 L143.4 226 L149.3 232.6 Z M106.1 152.1 L107 149.6 L108.1 147.2 L108.8 144.5 L109.1 142.7 L109.8 140.8 L110.7 139.2 L115.3 135.2 L117.3 132.8 L120.4 130 L124.9 125.9 L124.9 125.9 L120.3 130 L117.2 132.7 L115.2 135.1 L110.6 139.1 L109.5 140.7 L108.7 142.5 L108.3 144.4 L107.5 146.9 L106.3 149.3 L105.3 151.8 Z M107.1 149.3 L106.9 149.1 L106.8 148.8 L106.6 148.5 L106.2 146.7 L105.8 145.7 L105.3 145.1 L104.8 144.7 L104 143.3 L103.6 143.1 L102.8 142.5 L102.8 142.5 L103.5 143.1 L103.9 143.3 L104.6 144.8 L105.1 145.3 L105.5 145.8 L105.8 146.8 L106.2 148.6 L106.3 148.9 L106.2 149.3 L106.2 149.6 Z M140.4 222.7 L138.1 215.4 L137.7 213.6 L143 209.2 L143.8 207.4 L143.4 206.2 L141.9 203.2 L140.6 201 L138.9 199.4 L137.4 196.5 L135.9 193.4 L135.9 193.4 L137.4 196.5 L138.8 199.5 L140.4 201.1 L141.7 203.3 L143.1 206.3 L143.4 207.3 L142.6 208.8 L137.2 213.3 L137.6 215.5 L139.8 222.9 Z M561 232.5 L565.3 224 L567.8 218.1 L573.1 198.9 L585.8 163.5 L596 154.1 L602.8 147.1 L606.6 140.4 L609.8 131.9 L616.2 116 L620 102 L620 102 L616.1 116 L609.6 131.8 L606.1 140.2 L602.2 146.7 L595.4 153.5 L584.8 162.9 L571.7 198.5 L566.2 217.6 L563.6 223.1 L559 231.5 Z M567.3 217.7 L565.1 213.3 L564.2 210.9 L563.9 209.7 L563.1 207.1 L562.9 206.3 L564.1 204.8 L563.2 201.6 L563 199.5 L564.4 196.8 L564.6 195.3 L564.6 195.3 L564.3 196.8 L562.9 199.4 L563.1 201.6 L563.9 204.8 L562.7 206.2 L562.8 207.2 L563.6 209.8 L563.8 211 L564.5 213.5 L566.7 218 Z M565.1 213.6 L565.3 213.2 L565.2 212.9 L565.1 212.5 L564.9 211.8 L564.9 211.6 L565 211.2 L565.1 211.1 L565.3 210.5 L565.3 210.3 L565.4 210 L565.4 210 L565.3 210.3 L565.2 210.4 L564.9 211 L564.8 211.1 L564.6 211.5 L564.6 211.9 L564.7 212.6 L564.7 213 L564.7 213 L564.5 213.2 Z M585.4 163.6 L588.2 163 L589.5 162 L593.7 159.6 L597.5 157.3 L598.8 156.8 L599.4 155.9 L600.2 153.2 L601.4 152 L605.7 148.7 L607 147.4 L607 147.4 L605.7 148.6 L601.3 151.9 L599.9 153.1 L599.1 155.7 L598.6 156.5 L597.4 156.9 L593.4 159.2 L589.2 161.5 L587.9 162.3 L585.2 162.8 Z M660.8 231.8 L654.1 210.3 L646 204.5 L639.8 199.7 L625.8 189.5 L619.8 182.2 L609.4 170 L604.2 159.3 L599.3 152.5 L595.6 148.4 L590 142 L590 142 L595.5 148.6 L599 152.8 L603.7 159.6 L608.8 170.4 L619.2 182.8 L625.1 190.2 L639.2 200.6 L645.3 205.5 L652.9 210.9 L659.2 232.2 Z M604 159.3 L601.5 158.6 L593.7 158.1 L591.1 156.1 L589.8 153.9 L589.2 153.2 L587.2 151 L585.7 149.1 L581.4 146.5 L578.5 145.4 L574.9 143.6 L574.9 143.6 L578.5 145.5 L581.3 146.6 L585.5 149.2 L587 151.1 L588.9 153.4 L589.5 154.2 L590.7 156.4 L593.6 158.6 L601.5 159 L603.9 159.6 Z M654 210.4 L653.6 209.8 L653.3 209.2 L653.6 205.2 L654.1 202.6 L654.2 201.1 L654.8 199.2 L656.9 194.6 L659.3 183.8 L659.8 180.5 L659.8 176.4 L659.8 176.4 L659.7 180.5 L659.2 183.8 L656.9 194.6 L654.7 199.1 L654 201 L653.9 202.6 L653.3 205.2 L652.8 209.1 L652.9 210 L653 210.7 Z M653.5 209.5 L653.4 209.5 L653.2 209.4 L652.8 209.1 L652 208.6 L651.3 208.8 L651 208.7 L649.6 209.1 L648.2 208.7 L647.7 208.3 L647.5 208 L647.5 208 L647.7 208.4 L648.2 208.7 L649.6 209.2 L651 208.9 L651.3 209 L651.9 209 L652.4 209.6 L652.7 209.9 L652.9 210.1 L653.1 210.3 Z M1030.5 232.2 L1035.3 221.4 L1041.1 193.6 L1044.6 176.3 L1044.6 168.4 L1047.3 161 L1054.9 143.8 L1053.1 126.7 L1059 105.1 L1059.3 99.6 L1060 92 L1060 92 L1059.2 99.6 L1058.6 105 L1052.3 126.6 L1053.9 143.6 L1046.3 160.7 L1043.8 168.3 L1043.7 176.2 L1040.2 193.4 L1034.4 221.1 L1029.5 231.8 Z M1035.1 221.3 L1035.5 219.2 L1033.7 216.1 L1032.9 214.4 L1032.2 213 L1028.9 207.4 L1028.7 205.1 L1027.3 202.9 L1026.8 202 L1026.4 200.2 L1025.7 199.2 L1025.7 199.2 L1026.3 200.3 L1026.7 202.1 L1027.2 203 L1028.5 205.1 L1028.6 207.5 L1031.7 213.2 L1032.3 214.6 L1033.2 216.4 L1035 219.4 L1034.6 221.2 Z M1032.2 213.2 L1032.4 212.8 L1032.5 212.4 L1032.5 212.2 L1032.6 211.8 L1032.7 211 L1032.8 209.5 L1032.8 209.3 L1032.8 208.1 L1032.5 207.5 L1032.4 207.2 L1032.4 207.2 L1032.4 207.5 L1032.6 208.1 L1032.6 209.3 L1032.5 209.5 L1032.3 210.9 L1032.1 211.7 L1032 212 L1031.9 212.3 L1031.9 212.6 L1031.7 213 Z M1054.4 143.9 L1055.7 144.3 L1061.9 142.3 L1064.2 142.4 L1067.3 141.6 L1070.2 142 L1074.9 141.9 L1081.2 140.3 L1083.2 139.3 L1087.8 138 L1090.3 137.2 L1090.3 137.2 L1087.8 138 L1083.1 139.2 L1081.2 140.1 L1074.9 141.7 L1070.2 141.6 L1067.3 141.1 L1064.1 141.8 L1061.7 141.8 L1055.6 143.8 L1054.5 143.5 Z" fill="#2b2621" opacity=".82"/></svg>
+      </section>
+    </div>
 
-    <section class="section section--paper" id="projets" aria-labelledby="projects-title">
-      <div class="frame editorial">
-        <div class="editorial__rail" aria-hidden="true">
-          <span class="rail-num">03</span>
-          <svg class="rail-crack" viewBox="0 0 24 220" fill="none">
-            <path d="M12 0 L14 42 L9 84 L13 130 L10 176 L12 220" stroke="var(--brick)" stroke-width="1.35" stroke-opacity="0.72"/>
-            <path d="M9 84 L3 98" stroke="var(--brick)" stroke-width="0.9" stroke-opacity="0.5"/>
-          </svg>
-        </div>
+    <div class="bricks" aria-hidden="true"></div>
 
-        <div class="editorial__main" data-fade>
-          <div class="section-head">
-            <div>
-              <h2 id="projects-title">Les projets</h2>
-              <p class="section-intro">
-                Aperçu de la présentation éditoriale en attendant les projets réels et photographies fournis par le comité.
-              </p>
-            </div>
-          </div>
-
-          <article class="project-lead">
-            <figure class="project-lead__media">
-              <img src="../assets/geneve-augustins.jpg" alt="La terrasse du kiosque sur la Place des Augustins à Genève" width="1280" height="853" loading="lazy">
-            </figure>
-            <div class="project-lead__body">
-              <p class="project__meta">01 · Vie de quartier · Exemple</p>
-              <h3>Mémoire des Augustins</h3>
-              <p>
-                Récits d'habitants, photographies de rue et moments partagés pour documenter la vie quotidienne autour de la place où siège l'association.
-              </p>
-            </div>
-          </article>
-
-          <div class="project-trio">
-            <article class="project-col">
-              <img src="../assets/geneve-viaduc-jonction.jpg" alt="L'arche en béton du viaduc de la Jonction à Genève" width="1280" height="853" loading="lazy">
-              <p class="project__meta">02 · Urbanisme transitoire · Exemple</p>
-              <h3>Lieux en attente</h3>
-              <p>Réinvestir temporairement des espaces délaissés entre Rhône et Arve pour y faire naître de nouveaux usages collectifs.</p>
-            </article>
-
-            <article class="project-col">
-              <img src="../assets/geneve-street-art.jpg" alt="Fresque sur une palissade dans l'espace public genevois" width="1280" height="853" loading="lazy">
-              <p class="project__meta">03 · Espace public · Exemple</p>
-              <h3>Murs ouverts</h3>
-              <p>Inviter des artistes dans la rue et ouvrir des ateliers participatifs pour transformer les façades en terrain d'expression.</p>
-            </article>
-
-            <article class="project-col">
-              <img src="../assets/geneve-usine.jpg" alt="Façade peinte de L'Usine à Genève" width="1280" height="853" loading="lazy">
-              <p class="project__meta">04 · Rencontres · Exemple</p>
-              <h3>Paroles de ville</h3>
-              <p>Soirées de discussion ouvertes à tous pour croiser les regards d'artistes, d'habitants et d'acteurs urbains à Genève.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--stone" id="participer" aria-labelledby="join-title">
-      <div class="frame editorial">
-        <div class="editorial__rail" aria-hidden="true">
-          <span class="rail-num">04</span>
-          <svg class="rail-crack" viewBox="0 0 24 180" fill="none">
-            <path d="M12 0 L10 46 L14 96 L11 142 L12 180" stroke="var(--brick)" stroke-width="1.35" stroke-opacity="0.72"/>
-          </svg>
-        </div>
-
-        <div class="editorial__main" data-fade>
-          <div class="section-head">
-            <div>
-              <h2 id="join-title">Rejoindre et soutenir</h2>
-              <p class="section-intro">
-                Devenir membre actif, contribuer ponctuellement à un projet ou soutenir l'association par un don.
-              </p>
-            </div>
-          </div>
-
-          <div class="join-grid">
-            <form class="form" data-demo-form novalidate>
-              <h3>Demande d'adhésion</h3>
-
-              <fieldset class="membership">
-                <legend>Votre souhait</legend>
-                <div class="choices">
-                  <label class="choice">
-                    <input type="radio" name="role" value="actif" checked>
-                    <span>Membre actif</span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="role" value="soutien">
-                    <span>Membre de soutien</span>
-                  </label>
-                  <label class="choice">
-                    <input type="radio" name="role" value="contact">
-                    <span>Rester informé</span>
-                  </label>
+    <div class="cast">
+      <section class="sec sec--torn-top" id="news" aria-labelledby="t-news" style="--tear: polygon(0.00% 12.2px, 2.04% 17.2px, 3.68% 18.3px, 4.29% 21.7px, 5.37% 17.4px, 6.97% 12.2px, 9.19% 7.2px, 11.36% 12.0px, 12.75% 11.4px, 14.73% 17.3px, 16.37% 15.4px, 17.48% 9.2px, 19.84% 6.2px, 21.24% 15.0px, 22.31% 11.4px, 24.57% 5.9px, 26.82% 0.0px, 28.39% 17.1px, 29.50% 20.0px, 30.97% 16.1px, 33.08% 20.2px, 34.48% 18.7px, 35.62% 27.6px, 37.52% 29.0px, 38.33% 29.9px, 38.84% 29.0px, 39.56% 30.0px, 40.12% 29.2px, 41.25% 28.7px, 42.61% 28.8px, 44.12% 25.3px, 45.75% 18.8px, 48.02% 23.6px, 50.16% 18.7px, 52.25% 19.8px, 53.62% 22.7px, 54.82% 17.4px, 57.04% 27.5px, 58.10% 23.9px, 59.34% 24.4px, 60.86% 19.4px, 61.58% 5.3px, 62.85% 1.0px, 64.36% 6.4px, 65.88% 6.8px, 67.97% 6.8px, 69.45% 7.0px, 70.18% 11.0px, 72.01% 9.1px, 72.51% 0.0px, 74.47% 6.6px, 75.78% 21.7px, 77.82% 21.8px, 78.37% 20.8px, 79.76% 14.0px, 81.50% 15.1px, 83.52% 19.9px, 84.14% 14.9px, 85.77% 20.2px, 87.37% 7.1px, 88.18% 0.7px, 89.23% 9.5px, 91.32% 9.1px, 92.37% 4.2px, 93.44% 9.7px, 95.49% 3.9px, 96.19% 11.9px, 98.01% 8.5px, 99.81% 3.4px, 100.00% 3.4px, 100% 100%, 0 100%)">
+        <svg class="fissures fissures--down" viewBox="0 0 1200 240" aria-hidden="true"><path d="M228.5 8.5 L231.9 18.3 L238.6 32.1 L240.2 47.6 L241.3 55.1 L241.2 61.3 L243.8 72.3 L245.5 79 L247.5 88.2 L284.8 130.1 L290 138 L290 138 L284.9 130 L247.8 88 L245.8 79 L244.3 72.2 L242 61.2 L242.5 55.1 L241.7 47.4 L240.5 31.6 L234.2 17.4 L231.5 7.5 Z M244 72.5 L249.7 72.8 L251.1 75.4 L255.4 80.2 L257.2 82.6 L259.7 83.7 L264.4 83.9 L267.8 84.2 L269.8 84.6 L273.3 83.5 L274.5 82.9 L274.5 82.9 L273.3 83.5 L269.8 84.5 L267.8 84 L264.4 83.5 L259.7 83.3 L257.6 82.2 L255.9 79.8 L251.6 75.1 L249.9 72.3 L244.1 72 Z M243.9 72.7 L248.4 74.1 L252.5 76.2 L255.5 77.8 L260.7 80.7 L265 82.6 L267.2 83.2 L270.2 83.3 L275.3 85.4 L281.8 86.3 L284.5 86.3 L284.5 86.3 L281.8 86.2 L275.3 85.3 L270.2 83.2 L267.3 83 L265.1 82.4 L260.9 80.4 L255.7 77.5 L252.8 75.8 L248.7 73.4 L244.2 71.8 Z M538.9 6.8 L534 11.8 L527.1 17 L518 27.8 L515.3 40.9 L514.9 43.3 L507.6 61.1 L498.8 74.5 L491 97.4 L491.4 101.3 L490 108 L490 108 L491.5 101.3 L491.2 97.5 L499.2 74.7 L508.1 61.3 L515.9 43.7 L516.9 41.2 L519.8 28.7 L528.7 18.7 L535.8 14 L541.1 9.2 Z M498.6 74.8 L499.3 76.3 L499.9 77.3 L499.7 79.4 L499.6 81 L499.5 81.7 L499.8 83.1 L500.1 86.5 L500.5 88.5 L501.3 89.1 L502.3 90.3 L502.3 90.3 L501.3 89 L500.6 88.4 L500.3 86.5 L500 83.1 L499.7 81.7 L499.9 81 L500.1 79.4 L500.4 77.3 L500 76 L499.5 74.4 Z M515.2 43.6 L515.7 46 L516.9 50.1 L517.3 51.3 L517.6 53.2 L519.1 54.6 L521 56.5 L522 59 L522.6 60.5 L523.1 64.1 L524.1 68.4 L524.1 68.4 L523.1 64.1 L522.7 60.5 L522.1 59 L521.1 56.4 L519.3 54.5 L517.9 53.1 L517.6 51.2 L517.3 50 L516.1 45.9 L515.6 43.5 Z M699.3 8.3 L709 31.5 L719.4 54.2 L724.1 60.5 L728.3 65.8 L739.7 78.6 L748.1 90.1 L757.4 103.4 L763.3 110.4 L770.5 123.4 L770 148 L770 148 L770.6 123.3 L763.5 110.3 L757.7 103.2 L748.5 89.8 L740.2 78.2 L728.9 65.3 L724.9 59.9 L720.5 53.7 L710.2 31 L700.7 7.7 Z M720 54.3 L720.7 54.1 L721.4 54.1 L724.3 55.3 L725.2 55.4 L734.9 57.5 L738.1 58 L741.6 61.2 L745.8 61.6 L747.1 61.4 L747.8 61.4 L747.8 61.4 L747.1 61.4 L745.8 61.6 L741.7 61.1 L738.2 57.8 L735 57.3 L725.3 55.1 L724.5 54.9 L721.6 53.6 L720.7 53.5 L719.9 53.6 Z M724.4 60.3 L726.5 61.5 L727.4 61.8 L730.5 61.4 L731.7 60.4 L733 59.2 L734.9 58.3 L738.6 60 L742.9 61.9 L745.1 63 L747.6 66.3 L747.6 66.3 L745.2 62.9 L742.9 61.8 L738.7 59.9 L735 58.1 L732.8 58.9 L731.5 60.1 L730.4 60.9 L727.4 61.4 L726.6 61.2 L724.6 60 Z M735.2 58.4 L735.3 58.3 L735.5 58 L735.8 57.6 L736 56.9 L735.9 56.6 L736 56.4 L736.6 55.7 L736.7 55.5 L736.9 55.3 L737.7 54.6 L737.7 54.6 L736.9 55.3 L736.6 55.5 L736.5 55.6 L735.9 56.3 L735.6 56.5 L735.5 56.8 L735.3 57.3 L735 57.6 L734.8 57.9 L734.7 58 Z M1089.5 7.4 L1079.7 17.1 L1071.4 24.4 L1066.7 37.6 L1062.7 47.4 L1057.2 59.6 L1048.5 75.3 L1045.8 114.1 L1048.1 119.3 L1049.5 122.2 L1050 128 L1050 128 L1049.7 122.2 L1048.5 119.1 L1046.5 114.1 L1049.4 75.5 L1058 60 L1063.4 47.7 L1067.5 37.9 L1072.3 25 L1080.5 18.1 L1090.5 8.6 Z M1063 47.3 L1061.8 47.3 L1058.9 49.2 L1058.4 50 L1057.3 51.1 L1056.3 53.1 L1055.1 54 L1053.9 54.8 L1048.9 57.1 L1047.4 58.2 L1044.9 63.1 L1044.9 63.1 L1047.4 58.3 L1049 57.2 L1054 55 L1055.3 54.3 L1056.6 53.3 L1057.7 51.3 L1058.8 50.4 L1059.3 49.7 L1062 47.9 L1063.1 47.9 Z M1062.7 47.8 L1064.2 50.1 L1064.5 54 L1064.9 55.7 L1065.2 56.6 L1065.6 58.2 L1068.5 62.5 L1068.9 63 L1069.2 63.9 L1069.6 67.5 L1070.6 76.4 L1070.6 76.4 L1069.7 67.5 L1069.4 63.9 L1069.2 62.9 L1068.8 62.3 L1065.9 58.1 L1065.4 56.5 L1065.1 55.7 L1064.9 54 L1064.8 49.9 L1063.4 47.4 Z M1065.5 58.1 L1065.4 58.8 L1065.2 59.3 L1065.2 59.6 L1064.8 60.3 L1064.4 60.5 L1063.7 61 L1063.1 61.6 L1062.9 61.9 L1062.4 63 L1061.7 64.9 L1061.7 64.9 L1062.4 63.1 L1063 61.9 L1063.2 61.7 L1063.9 61.1 L1064.6 60.8 L1065.1 60.5 L1065.6 59.8 L1065.7 59.4 L1065.8 58.9 L1065.9 58.2 Z" fill="#f6f4ee" opacity=".7" transform="translate(1.1 1.3)"/><path d="M228.5 8.5 L231.9 18.3 L238.6 32.1 L240.2 47.6 L241.3 55.1 L241.2 61.3 L243.8 72.3 L245.5 79 L247.5 88.2 L284.8 130.1 L290 138 L290 138 L284.9 130 L247.8 88 L245.8 79 L244.3 72.2 L242 61.2 L242.5 55.1 L241.7 47.4 L240.5 31.6 L234.2 17.4 L231.5 7.5 Z M244 72.5 L249.7 72.8 L251.1 75.4 L255.4 80.2 L257.2 82.6 L259.7 83.7 L264.4 83.9 L267.8 84.2 L269.8 84.6 L273.3 83.5 L274.5 82.9 L274.5 82.9 L273.3 83.5 L269.8 84.5 L267.8 84 L264.4 83.5 L259.7 83.3 L257.6 82.2 L255.9 79.8 L251.6 75.1 L249.9 72.3 L244.1 72 Z M243.9 72.7 L248.4 74.1 L252.5 76.2 L255.5 77.8 L260.7 80.7 L265 82.6 L267.2 83.2 L270.2 83.3 L275.3 85.4 L281.8 86.3 L284.5 86.3 L284.5 86.3 L281.8 86.2 L275.3 85.3 L270.2 83.2 L267.3 83 L265.1 82.4 L260.9 80.4 L255.7 77.5 L252.8 75.8 L248.7 73.4 L244.2 71.8 Z M538.9 6.8 L534 11.8 L527.1 17 L518 27.8 L515.3 40.9 L514.9 43.3 L507.6 61.1 L498.8 74.5 L491 97.4 L491.4 101.3 L490 108 L490 108 L491.5 101.3 L491.2 97.5 L499.2 74.7 L508.1 61.3 L515.9 43.7 L516.9 41.2 L519.8 28.7 L528.7 18.7 L535.8 14 L541.1 9.2 Z M498.6 74.8 L499.3 76.3 L499.9 77.3 L499.7 79.4 L499.6 81 L499.5 81.7 L499.8 83.1 L500.1 86.5 L500.5 88.5 L501.3 89.1 L502.3 90.3 L502.3 90.3 L501.3 89 L500.6 88.4 L500.3 86.5 L500 83.1 L499.7 81.7 L499.9 81 L500.1 79.4 L500.4 77.3 L500 76 L499.5 74.4 Z M515.2 43.6 L515.7 46 L516.9 50.1 L517.3 51.3 L517.6 53.2 L519.1 54.6 L521 56.5 L522 59 L522.6 60.5 L523.1 64.1 L524.1 68.4 L524.1 68.4 L523.1 64.1 L522.7 60.5 L522.1 59 L521.1 56.4 L519.3 54.5 L517.9 53.1 L517.6 51.2 L517.3 50 L516.1 45.9 L515.6 43.5 Z M699.3 8.3 L709 31.5 L719.4 54.2 L724.1 60.5 L728.3 65.8 L739.7 78.6 L748.1 90.1 L757.4 103.4 L763.3 110.4 L770.5 123.4 L770 148 L770 148 L770.6 123.3 L763.5 110.3 L757.7 103.2 L748.5 89.8 L740.2 78.2 L728.9 65.3 L724.9 59.9 L720.5 53.7 L710.2 31 L700.7 7.7 Z M720 54.3 L720.7 54.1 L721.4 54.1 L724.3 55.3 L725.2 55.4 L734.9 57.5 L738.1 58 L741.6 61.2 L745.8 61.6 L747.1 61.4 L747.8 61.4 L747.8 61.4 L747.1 61.4 L745.8 61.6 L741.7 61.1 L738.2 57.8 L735 57.3 L725.3 55.1 L724.5 54.9 L721.6 53.6 L720.7 53.5 L719.9 53.6 Z M724.4 60.3 L726.5 61.5 L727.4 61.8 L730.5 61.4 L731.7 60.4 L733 59.2 L734.9 58.3 L738.6 60 L742.9 61.9 L745.1 63 L747.6 66.3 L747.6 66.3 L745.2 62.9 L742.9 61.8 L738.7 59.9 L735 58.1 L732.8 58.9 L731.5 60.1 L730.4 60.9 L727.4 61.4 L726.6 61.2 L724.6 60 Z M735.2 58.4 L735.3 58.3 L735.5 58 L735.8 57.6 L736 56.9 L735.9 56.6 L736 56.4 L736.6 55.7 L736.7 55.5 L736.9 55.3 L737.7 54.6 L737.7 54.6 L736.9 55.3 L736.6 55.5 L736.5 55.6 L735.9 56.3 L735.6 56.5 L735.5 56.8 L735.3 57.3 L735 57.6 L734.8 57.9 L734.7 58 Z M1089.5 7.4 L1079.7 17.1 L1071.4 24.4 L1066.7 37.6 L1062.7 47.4 L1057.2 59.6 L1048.5 75.3 L1045.8 114.1 L1048.1 119.3 L1049.5 122.2 L1050 128 L1050 128 L1049.7 122.2 L1048.5 119.1 L1046.5 114.1 L1049.4 75.5 L1058 60 L1063.4 47.7 L1067.5 37.9 L1072.3 25 L1080.5 18.1 L1090.5 8.6 Z M1063 47.3 L1061.8 47.3 L1058.9 49.2 L1058.4 50 L1057.3 51.1 L1056.3 53.1 L1055.1 54 L1053.9 54.8 L1048.9 57.1 L1047.4 58.2 L1044.9 63.1 L1044.9 63.1 L1047.4 58.3 L1049 57.2 L1054 55 L1055.3 54.3 L1056.6 53.3 L1057.7 51.3 L1058.8 50.4 L1059.3 49.7 L1062 47.9 L1063.1 47.9 Z M1062.7 47.8 L1064.2 50.1 L1064.5 54 L1064.9 55.7 L1065.2 56.6 L1065.6 58.2 L1068.5 62.5 L1068.9 63 L1069.2 63.9 L1069.6 67.5 L1070.6 76.4 L1070.6 76.4 L1069.7 67.5 L1069.4 63.9 L1069.2 62.9 L1068.8 62.3 L1065.9 58.1 L1065.4 56.5 L1065.1 55.7 L1064.9 54 L1064.8 49.9 L1063.4 47.4 Z M1065.5 58.1 L1065.4 58.8 L1065.2 59.3 L1065.2 59.6 L1064.8 60.3 L1064.4 60.5 L1063.7 61 L1063.1 61.6 L1062.9 61.9 L1062.4 63 L1061.7 64.9 L1061.7 64.9 L1062.4 63.1 L1063 61.9 L1063.2 61.7 L1063.9 61.1 L1064.6 60.8 L1065.1 60.5 L1065.6 59.8 L1065.7 59.4 L1065.8 58.9 L1065.9 58.2 Z" fill="#2b2621" opacity=".82"/></svg>
+        <div class="wrap cols" data-fade>
+          <h2 class="label" id="t-news">News</h2>
+          <div class="cols__main">
+            <ol class="news">
+              <li>
+                <p class="news__when">Décembre 2026</p>
+                <div>
+                  <h3>Recherche de nouveaux membres</h3>
+                  <p>La Brèche cherche des personnes prêtes à donner un coup de main : comité, groupes de travail ou simple présence lors des rencontres.</p>
                 </div>
-              </fieldset>
-
-              <div class="field">
-                <label for="v1-name">Prénom et nom</label>
-                <input id="v1-name" name="name" type="text" autocomplete="name" required>
-                <p class="field__error" data-error-for="name" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="v1-email">Adresse e-mail</label>
-                <input id="v1-email" name="email" type="email" autocomplete="email" required>
-                <p class="field__error" data-error-for="email" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="v1-msg">Quelques mots <span class="optional">(facultatif)</span></label>
-                <textarea id="v1-msg" name="message" rows="3" placeholder="Un projet, une envie, une question…"></textarea>
-              </div>
-
-              <button class="btn btn--brick" type="submit">Envoyer la demande</button>
-              <p class="form__feedback" data-form-feedback tabindex="-1" role="status" hidden></p>
-            </form>
-
-            <div class="support">
-              <h3>Soutenir financièrement</h3>
-              <p>
-                Les dons servent directement aux rencontres, ateliers et initiatives menées dans les quartiers. Coordonnées d'exemple à remplacer par celles de l'association.
-              </p>
-
-              <div class="support__row">
-                <figure class="support__qr">
-                  <img src="../assets/twint-qr-exemple.svg" alt="Exemple de QR code TWINT de l'association" width="128" height="128" loading="lazy">
-                  <figcaption>TWINT (exemple)</figcaption>
-                </figure>
-
-                <dl class="support__bank">
-                  <dt>Titulaire</dt>
-                  <dd>Association La Brèche, Genève</dd>
-                  <dt>IBAN (exemple)</dt>
-                  <dd id="v1-iban">CH00 0000 0000 0000 0000 0</dd>
-                </dl>
-              </div>
-
-              <button class="btn btn--outline" type="button" data-copy="#v1-iban" data-copy-status="#v1-copy-status">
-                Copier l'IBAN
-              </button>
-              <p class="support__status" id="v1-copy-status" aria-live="polite"></p>
-            </div>
+              </li>
+              <li>
+                <p class="news__when">À venir</p>
+                <div>
+                  <h3>Rencontre ouverte à Plainpalais</h3>
+                  <p>Un moment simple pour présenter l'association et écouter les envies du quartier. Date et lieu à confirmer.</p>
+                </div>
+              </li>
+              <li>
+                <p class="news__when">En cours</p>
+                <div>
+                  <h3>Premiers repérages entre les Augustins et la Jonction</h3>
+                  <p>Le comité recense les lieux et les partenaires prêts à accueillir des interventions artistiques et des rencontres publiques.</p>
+                </div>
+              </li>
+            </ol>
+            <p class="note">Exemples de nouvelles. Vous pourrez en ajouter vous-même : membres recherchés, événements, avancement des projets.</p>
           </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="sec" id="projets" aria-labelledby="t-projets">
+      <div class="wrap cols" data-fade>
+        <h2 class="label" id="t-projets">Les projets</h2>
+        <div class="cols__main">
+          <ol class="projects">
+            <li><span class="projects__n">1</span><h3>Mémoire des Augustins</h3><p>Récits d'habitants et photos de rue autour de la place.</p></li>
+            <li><span class="projects__n">2</span><h3>Lieux en attente</h3><p>Réinvestir un temps des espaces délaissés entre Rhône et Arve.</p></li>
+            <li><span class="projects__n">3</span><h3>Murs ouverts</h3><p>Inviter des artistes à travailler dans la rue, avec les habitants.</p></li>
+            <li><span class="projects__n">4</span><h3>Paroles de ville</h3><p>Des soirées de discussion ouvertes à toutes et à tous.</p></li>
+          </ol>
+          <p class="note">Quatre exemples, en attendant les vrais projets de l'association.</p>
+          <a class="btn btn--line" href="#contact">Ça m'intéresse</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--last" id="contact" aria-labelledby="t-contact">
+      <div class="wrap cols" data-fade>
+        <h2 class="label" id="t-contact">Contact</h2>
+        <div class="cols__main contact">
+          <div>
+            <p class="statement statement--small">Devenir membre, proposer une idée ou simplement dire bonjour.</p>
+            <dl class="facts">
+              <div><dt>Adresse</dt><dd>3 place des Augustins, 1205 Genève</dd></div>
+              <div><dt>E-mail</dt><dd><a href="mailto:contact@labrecheasso.ch">contact@labrecheasso.ch</a></dd></div>
+              <div><dt>Soutenir</dt><dd>IBAN et TWINT à venir</dd></div>
+            </dl>
+          </div>
+          <form class="form" data-demo-form novalidate>
+            <div class="field">
+              <label for="f-name">Nom et prénom</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <p class="field__error" id="e-name" data-error-for="name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Adresse e-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+              <p class="field__error" id="e-email" data-error-for="email" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-wish">Je souhaite</label>
+              <select id="f-wish" name="wish">
+                <option>Devenir membre</option>
+                <option>Recevoir les news</option>
+                <option>Proposer un projet</option>
+                <option>Poser une question</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-message">Message <span>(facultatif)</span></label>
+              <textarea id="f-message" name="message" rows="4"></textarea>
+            </div>
+            <button class="btn btn--send" type="submit">Envoyer</button>
+            <p class="form__feedback" data-form-feedback role="status" tabindex="-1" hidden></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="contact">
-    <div class="frame">
-      <div class="footer__top">
-        <div>
-          <img class="footer__logo" src="../assets/brand/logo-lettres-clair.svg" alt="La Brèche" width="150" height="40">
-          <p class="footer__lead">Une idée de projet, une envie de collaborer ou une question pour le comité ?</p>
-          <a class="footer__mail" href="mailto:contact@labrecheasso.ch">contact@labrecheasso.ch</a>
-        </div>
-
-        <dl class="footer__meta">
-          <div>
-            <dt>Adresse</dt>
-            <dd>Place des Augustins 3<br>1205 Genève</dd>
-          </div>
-          <div>
-            <dt>Comité</dt>
-            <dd>Arthur Modoianu<br>Myriam Abourousse<br>Patricia Leoz</dd>
-          </div>
-          <div>
-            <dt>Identification</dt>
-            <dd>IDE CHE-450.169.407<br>Sans but lucratif</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="footer__bottom">
-        <p>Association La Brèche · Genève</p>
-        <nav class="proposal-links" aria-label="Autres pistes de présentation">
-          <a href="../">Comparer les 3 pistes</a>
-          <span aria-hidden="true">·</span>
-          <a href="../v2-fissure/">Piste 2 : Fissure d'Atelier</a>
-          <span aria-hidden="true">·</span>
-          <a href="../v3-claire/">Piste 3 : Brèche Claire</a>
-        </nav>
-      </div>
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>Association La Brèche · Genève</p>
+      <p class="foot__credits">Photographie : Plaine de Plainpalais, MHM55, Wikimedia Commons, CC BY-SA 4.0. Textures du mur : Poly Haven, CC0.</p>
+      <a class="foot__back" href="../">← Comparer les trois pistes</a>
     </div>
   </footer>
 

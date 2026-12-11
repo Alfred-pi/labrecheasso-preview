@@ -3,227 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>La Brèche · Trois propositions simplifiées</title>
-  <meta name="description" content="Comparatif de trois pistes simplifiées pour le site vitrine de l'Association La Brèche à Genève.">
+  <title>La Brèche · Trois pistes simplifiées</title>
+  <meta name="description" content="Trois pistes simplifiées pour le site de l'association La Brèche, à Genève.">
+  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root {
-      color-scheme: light;
-      --bg: oklch(0.988 0.005 85);
-      --surface: oklch(0.996 0.003 85);
-      --ink: oklch(0.165 0.009 55);
-      --muted: oklch(0.41 0.01 58);
-      --line: oklch(0.855 0.007 76);
-      --brick: oklch(0.525 0.17 39);
-      --brick-ink: oklch(0.45 0.155 39);
-      --gutter: clamp(20px, 4.5vw, 56px);
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
     }
+
+    :root {
+      --bg: #f4f2ec;
+      --ink: #1b1a17;
+      --soft: #4a4740;
+      --line: rgba(27, 26, 23, 0.22);
+      --brick: #a83c0c;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
+
     body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
-      font-size: 1rem; line-height: 1.6;
+      margin: 0;
+      font: 1.0625rem/1.6 "Instrument Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
-    ul { list-style: none; }
+
+    h1, h2, p, ul, ol { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
     img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; }
-    :focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-    .wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
+    .wrap {
+      width: min(100% - 2 * clamp(20px, 5vw, 56px), 1200px);
+      margin-inline: auto;
+    }
 
-    header { padding-block: clamp(32px, 5vw, 56px) clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--line); }
-    .logo { width: 142px; height: auto; margin-bottom: 24px; }
+    header {
+      padding-block: clamp(40px, 7vw, 88px) clamp(40px, 6vw, 72px);
+    }
+
+    .logo { width: 168px; }
+
     h1 {
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
-      font-weight: 600; line-height: 1.05; letter-spacing: -0.03em;
-      max-width: 18ch;
+      max-width: 16em;
+      margin-top: clamp(40px, 6vw, 72px);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
     }
-    .intro { margin-top: 14px; max-width: 60ch; color: var(--muted); }
 
-    .checklist {
-      display: flex; flex-wrap: wrap; gap: 8px 18px;
-      margin-top: 22px; font-size: 0.875rem; color: var(--muted);
+    .lead {
+      max-width: 36rem;
+      margin-top: 24px;
+      font-size: 1.1875rem;
+      line-height: 1.5;
+      color: var(--soft);
     }
-    .checklist li::before { content: '· '; color: var(--brick-ink); font-weight: 700; }
 
-    main { padding-block: clamp(36px, 5vw, 60px) clamp(56px, 7vw, 88px); }
-    .cards {
+    .pistes {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(22px, 3vw, 34px);
-      align-items: stretch;
+      gap: clamp(24px, 3vw, 40px);
     }
-    .card {
-      display: flex; flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      text-decoration: none;
-      transition: transform 0.25s var(--ease), border-color 0.25s ease;
-    }
-    .card:hover { transform: translateY(-3px); border-color: var(--ink); }
 
-    .card__shot {
-      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    .piste a {
+      display: grid;
+      gap: 16px;
+    }
+
+    .piste img {
+      width: 100%;
+      border: 1px solid var(--line);
+      transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .piste a:hover img { transform: translateY(-4px); }
+
+    .piste__n {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brick);
+    }
+
+    .piste h2 {
+      font-size: 1.625rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .piste p { color: var(--soft); }
+
+    .piste__go {
+      font-weight: 600;
+      color: var(--ink) !important;
+    }
+
+    .retours {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 32px;
+      margin-top: clamp(56px, 8vw, 104px);
+      padding-block: clamp(40px, 6vw, 72px);
+      border-top: 1px solid var(--ink);
+    }
+
+    .retours h2 {
+      padding-top: 0.4rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .retours ol {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 48px;
+    }
+
+    .retours li {
+      display: grid;
+      grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+      gap: 16px;
+      padding-block: 14px;
       border-bottom: 1px solid var(--line);
     }
-    .card__shot img,
-    .card__shot svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .card__body { display: flex; flex-direction: column; gap: 10px; padding: 24px; flex: 1; }
-    .card__kicker { font-size: 0.8125rem; font-weight: 600; color: var(--brick-ink); }
-    .card h2 {
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-      font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15;
-    }
-    .card p { color: var(--muted); font-size: 0.9375rem; }
-    .card__specs {
-      margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line);
-      display: grid; gap: 4px; font-size: 0.84rem; color: var(--muted);
-    }
-    .card__specs strong { color: var(--ink); font-weight: 600; }
-    .card__go { margin-top: auto; padding-top: 14px; font-weight: 600; font-size: 0.9375rem; color: var(--ink); }
-    .card:hover .card__go { color: var(--brick-ink); }
+    .retours strong { font-weight: 600; }
+    .retours span { color: var(--soft); }
 
     footer {
-      padding-block: 24px 36px; border-top: 1px solid var(--line);
-      font-size: 0.875rem; color: var(--muted);
+      padding-block: 0 48px;
+      font-size: 0.875rem;
+      color: var(--soft);
     }
 
-    @media (max-width: 920px) { .cards { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .pistes, .retours, .retours ol { grid-template-columns: minmax(0, 1fr); }
+      .retours { gap: 16px; }
+      .retours li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <img class="logo" src="assets/brand/logo-lettres-brique.svg" alt="La Brèche" width="142" height="38">
-      <h1>Trois directions distinctes pour La Brèche</h1>
-      <p class="intro">
-        Trois architectures de site différentes autour de l'identité de la brèche, sans 3D lourde ni scroll bloqué, intégrant vos premiers retours : onglet News, suppression de la cartouche, aucun soulignement décoratif, fin du bandeau défilant et typographies revues.
-      </p>
-      <ul class="checklist" aria-label="Points intégrés dans les trois propositions">
-        <li>Onglet News filtrable</li>
-        <li>Aucun mot souligné dans le texte</li>
-        <li>Sans bandeau défilant de verbes</li>
-        <li>Sans cartouche autour du logo</li>
-        <li>Scroll naturel simple</li>
-      </ul>
-    </div>
+  <header class="wrap">
+    <img class="logo" src="assets/brand/logo-lettres-brique.svg" alt="La Brèche" width="168" height="45">
+    <h1>Trois pistes, plus simples, toujours autour de la brèche.</h1>
+    <p class="lead">Même contenu, même structure en une page. Seule change la façon de montrer la brèche : en matière, en trait ou en aplat.</p>
   </header>
 
-  <main>
-    <div class="wrap">
-      <div class="cards">
-        <!-- Piste 1 · Le Mur Calme -->
-        <a class="card" href="v1-mur/">
-          <figure class="card__shot">
-            <img src="assets/mur-ouvert.jpg" alt="Aperçu du mur crépi ouvert sur Plainpalais" width="1600" height="1000" style="object-position: 68% 50%;">
-          </figure>
-          <div class="card__body">
-            <span class="card__kicker">Piste 01</span>
-            <h2>Le Mur Calme</h2>
-            <p>
-              L'héritière directe du premier mur, en image fixe plein écran (sans WebGL ni 3D lourde), suivie d'une mise en page éditoriale rythmée par une fine fissure SVG terracotta en marge.
-            </p>
-            <div class="card__specs">
-              <span><strong>Navigation :</strong> barre transparente sur le mur</span>
-              <span><strong>Typographie :</strong> Newsreader + Albert Sans</span>
-              <span><strong>News :</strong> registre éditorial à filets</span>
-            </div>
-            <span class="card__go">Ouvrir la piste 1 →</span>
-          </div>
+  <main class="wrap">
+    <ol class="pistes">
+      <li class="piste">
+        <a href="v1-mur/">
+          <img src="assets/apercus/v1-mur.webp" alt="Aperçu de la piste 1 : un mur de crépi gris percé d'une brèche sur Plainpalais." width="960" height="600">
+          <p class="piste__n">Piste 1</p>
+          <h2>Le mur</h2>
+          <p>Le mur du premier site, à l'arrêt : une image fixe, puis le même crépi comme fond de page et une bande de brique. Plus rien ne bouge tout seul.</p>
+          <p class="piste__go">Ouvrir la piste 1 →</p>
         </a>
+      </li>
+      <li class="piste">
+        <a href="v2-faille/">
+          <img src="assets/apercus/v2-faille.webp" alt="Aperçu de la piste 2 : fond crème, logo orange, menu en liste et photo fendue par une fissure." width="960" height="600">
+          <p class="piste__n">Piste 2</p>
+          <h2>La faille</h2>
+          <p>Votre maquette, reprise telle quelle : fond crème, texte corail, menu en liste. Une seule fissure descend toute la page et fend les images.</p>
+          <p class="piste__go">Ouvrir la piste 2 →</p>
+        </a>
+      </li>
+      <li class="piste">
+        <a href="v3-affiche/">
+          <img src="assets/apercus/v3-affiche.webp" alt="Aperçu de la piste 3 : fond gris, brèche dessinée en briques orange ouvrant sur Plainpalais." width="960" height="600">
+          <p class="piste__n">Piste 3</p>
+          <h2>L'affiche</h2>
+          <p>Brique et gris, en aplats. La brèche est dessinée, brique par brique, et les statuts se lisent sur une bande de brique.</p>
+          <p class="piste__go">Ouvrir la piste 3 →</p>
+        </a>
+      </li>
+    </ol>
 
-        <!-- Piste 2 · Fissure d'Atelier -->
-        <a class="card" href="v2-fissure/">
-          <figure class="card__shot">
-            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Aperçu de la piste Fissure d'Atelier">
-              <defs>
-                <clipPath id="hub-rift">
-                  <path d="M276 0 L320 0 L306 62 L328 122 L294 186 L312 250 L214 250 L232 184 L200 120 L236 60 Z"/>
-                </clipPath>
-              </defs>
-              <rect width="400" height="250" fill="#171513"/>
-              <rect x="0" y="0" width="76" height="250" fill="#12100f"/>
-              <line x1="76" y1="0" x2="76" y2="250" stroke="#302b27" stroke-width="1"/>
-              <g clip-path="url(#hub-rift)">
-                <image href="assets/geneve-augustins.jpg" x="180" y="0" width="170" height="250" preserveAspectRatio="xMidYMid slice"/>
-              </g>
-              <path d="M262 0 L276 0 L236 60 L200 120 L232 184 L214 250 L198 250 L216 184 L184 120 L220 60 Z" fill="#c84e0a"/>
-              <path d="M184 120 L146 108 L112 115" fill="none" stroke="#645c53" stroke-width="1"/>
-              <path d="M328 122 L364 112 L392 122" fill="none" stroke="#645c53" stroke-width="1"/>
-              <rect x="96" y="88" width="68" height="10" fill="#f5f0e8"/>
-              <rect x="96" y="106" width="52" height="10" fill="#f5f0e8"/>
-              <rect x="96" y="132" width="44" height="12" fill="#c84e0a"/>
-            </svg>
-          </figure>
-          <div class="card__body">
-            <span class="card__kicker">Piste 02</span>
-            <h2>Fissure d'Atelier</h2>
-            <p>
-              Architecture d'institution culturelle suisse : rail latéral fixe à gauche, ouverture sur ardoise sombre fendue par une grande faille SVG lumineuse sur Genève, puis lecture sur papier chaud.
-            </p>
-            <div class="card__specs">
-              <span><strong>Navigation :</strong> rail fixe numéroté à gauche</span>
-              <span><strong>Typographie :</strong> Syne + Manrope</span>
-              <span><strong>Projets :</strong> catalogue alterné photo/texte</span>
-            </div>
-            <span class="card__go">Ouvrir la piste 2 →</span>
-          </div>
-        </a>
-
-        <!-- Piste 3 · Brèche Claire -->
-        <a class="card" href="v3-claire/">
-          <figure class="card__shot">
-            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Aperçu de la piste Brèche Claire">
-              <defs>
-                <clipPath id="hub-t1"><path d="M20 44 L142 44 L132 118 L148 168 L128 214 L20 214 Z"/></clipPath>
-                <clipPath id="hub-t2"><path d="M154 44 L274 44 L262 122 L278 172 L258 214 L140 214 L160 168 L144 118 Z"/></clipPath>
-                <clipPath id="hub-t3"><path d="M286 44 L380 44 L380 214 L270 214 L290 172 L274 122 Z"/></clipPath>
-              </defs>
-              <rect width="400" height="250" fill="#fbf9f5"/>
-              <g clip-path="url(#hub-t1)">
-                <image href="assets/geneve-augustins.jpg" x="20" y="44" width="136" height="170" preserveAspectRatio="xMidYMid slice"/>
-              </g>
-              <g clip-path="url(#hub-t2)">
-                <image href="assets/plaine-de-plainpalais.webp" x="136" y="44" width="146" height="170" preserveAspectRatio="xMidYMid slice"/>
-              </g>
-              <g clip-path="url(#hub-t3)">
-                <image href="assets/geneve-jonction-confluence.jpg" x="268" y="44" width="112" height="170" preserveAspectRatio="xMidYMid slice"/>
-              </g>
-              <path d="M152 24 L148 44 L138 118 L154 168 L134 214 L128 232" fill="none" stroke="#c84e0a" stroke-width="1.4"/>
-              <path d="M284 24 L280 44 L268 122 L284 172 L264 214 L258 232" fill="none" stroke="#c84e0a" stroke-width="1.4"/>
-            </svg>
-          </figure>
-          <div class="card__body">
-            <span class="card__kicker">Piste 03</span>
-            <h2>Brèche Claire</h2>
-            <p>
-              L'épure suisse la plus lumineuse et simple (fidèle à votre PDF et à Cocagne), signée par un triptyque photographique de Genève fendu par deux fines fractures SVG terracotta.
-            </p>
-            <div class="card__specs">
-              <span><strong>Navigation :</strong> en-tête épuré sur filet 1px</span>
-              <span><strong>Typographie :</strong> Space Grotesk + IBM Plex Sans</span>
-              <span><strong>News :</strong> 3 colonnes éditoriales sans boîtes</span>
-            </div>
-            <span class="card__go">Ouvrir la piste 3 →</span>
-          </div>
-        </a>
-      </div>
-    </div>
+    <section class="retours" aria-labelledby="t-retours">
+      <h2 id="t-retours">Vos retours</h2>
+      <ol>
+        <li><strong>Onglet News</strong><span>Présent dans le menu des trois pistes, avec trois nouvelles d'exemple.</span></li>
+        <li><strong>Mots soulignés</strong><span>Plus aucun mot souligné dans les textes.</span></li>
+        <li><strong>Défilement des verbes</strong><span>Supprimé. Rien ne défile à l'horizontale.</span></li>
+        <li><strong>Simplifier</strong><span>Une page, cinq blocs : accueil, association, news, projets, contact.</span></li>
+        <li><strong>Cartouche</strong><span>Logo sans son cadre orange, navigation à plat.</span></li>
+        <li><strong>Typographie</strong><span>Une police sans empattement, calme, différente dans chaque piste.</span></li>
+      </ol>
+    </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      Association La Brèche · Place des Augustins 3, 1205 Genève · Contenus d'actualités, projets et IBAN présentés à titre d'exemples en attente des textes du comité.
-    </div>
+  <footer class="wrap">
+    <p>Maquettes de travail. Les news et les projets sont des exemples, en attendant les contenus de l'association.</p>
   </footer>
 </body>
 </html>

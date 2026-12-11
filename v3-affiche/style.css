@@ -1,0 +1,444 @@
+/* Piste 3 · L'affiche
+   Deux couleurs, celles demandées : gris et brique, en aplats. La brèche est
+   dessinée (contour cassé, briques posées une à une, fissures fines) et non
+   photographiée. Aucune texture, aucun effet : une affiche. */
+
+:root {
+  --grey: #dbd8d2;
+  --grey-deep: #c9c5bd;
+  --ink: #1b1a17;
+  --soft: #45423c;
+  --line: rgba(27, 26, 23, 0.25);
+  --brick: #b8440f;
+  --brick-deep: #963507;
+  --paper: #f5f2ec;
+  --focus: #1b1a17;
+  --field-line: rgba(245, 242, 236, 0.5);
+  --field-bg: transparent;
+  --field-error: #ffab8a;
+  --feedback-bg: rgba(245, 242, 236, 0.1);
+}
+
+body {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--grey);
+}
+
+.wrap {
+  width: min(100% - 2 * clamp(20px, 5vw, 56px), 1200px);
+  margin-inline: auto;
+}
+
+h1,
+.title,
+.statement,
+.projects__n {
+  font-stretch: 84%;
+}
+
+/* ── Boutons ── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn--ink {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn--ink:hover,
+.btn--brick:hover {
+  background: var(--brick-deep);
+}
+
+.btn--brick {
+  background: var(--brick);
+  color: #fff;
+}
+
+.btn--line {
+  border-color: var(--ink);
+}
+
+.btn--line:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn--send {
+  justify-self: start;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn--send:hover {
+  background: #fff;
+}
+
+/* ── En-tête ── */
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 96px;
+}
+
+.brand img {
+  width: 152px;
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.nav ul {
+  display: flex;
+  gap: 32px;
+}
+
+.nav a {
+  display: inline-block;
+  padding-block: 12px;
+  font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 8px) / 0 1.5px no-repeat;
+  transition: background-size 0.25s ease;
+}
+
+.nav a:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ── Ouverture ── */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 24px;
+  padding-block: 24px clamp(56px, 8vw, 104px);
+}
+
+.hero__text {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+.kicker {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  max-width: 27rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.breche {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ── Bande brique : l'enduit est tombé, on lit sur la brique ── */
+
+.band {
+  padding-block: clamp(104px, 13vw, 168px);
+  color: #fff;
+  background-color: var(--brick);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='56'%3E%3Cpath d='M0 .5H136M0 28.5H136M34 0V28M102 0V28M0 28V56M68 28V56M136 28V56' fill='none' stroke='%23fff' stroke-opacity='.13'/%3E%3C/svg%3E");
+  clip-path: var(--tear);
+}
+
+.band__in {
+  display: grid;
+  gap: 20px;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.statement {
+  max-width: 21em;
+  font-size: clamp(1.875rem, 4.2vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.source {
+  font-size: 0.9375rem;
+  opacity: 0.85;
+}
+
+/* ── Sections ── */
+
+.sec {
+  padding-block: clamp(72px, 10vw, 128px);
+}
+
+.title {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.note {
+  margin-top: 24px;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+.news {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 48px;
+  border-top: 2px solid var(--ink);
+}
+
+.news li {
+  padding: 24px 32px 8px;
+  border-left: 1px solid var(--line);
+}
+
+.news li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.news__when {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brick-deep);
+}
+
+.news h3,
+.projects h3 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.news h3 {
+  margin-block: 12px;
+}
+
+.news li p:last-child,
+.projects p {
+  color: var(--soft);
+}
+
+/* ── Projets ── */
+
+.sec--projects {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  padding-top: 0;
+}
+
+.intro {
+  max-width: 28rem;
+  margin-top: 24px;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.projects__art {
+  max-width: 340px;
+  margin-top: 40px;
+}
+
+.projects {
+  border-top: 2px solid var(--ink);
+}
+
+.projects li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: start;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.projects__n {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--brick);
+}
+
+.projects p {
+  margin-top: 4px;
+}
+
+.projects ~ .btn {
+  margin-top: 32px;
+}
+
+/* ── Contact : aplat sombre ── */
+
+.dark {
+  padding-top: clamp(72px, 10vw, 128px);
+  color: var(--paper);
+  background: var(--ink);
+  --focus: #fff;
+}
+
+.dark__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.facts {
+  margin-top: 40px;
+  border-top: 1px solid rgba(245, 242, 236, 0.6);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid rgba(245, 242, 236, 0.25);
+}
+
+.facts dt {
+  padding-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.field select option {
+  color: var(--ink);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: clamp(64px, 8vw, 104px);
+  padding-block: 28px 36px;
+  border-top: 1px solid rgba(245, 242, 236, 0.25);
+  font-size: 0.875rem;
+  color: rgba(245, 242, 236, 0.78);
+}
+
+.foot__back {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ── Écrans étroits ── */
+
+@media (max-width: 900px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    min-height: 0;
+    padding-block: 16px 8px;
+  }
+
+  .brand img {
+    width: 128px;
+  }
+
+  .top__cta {
+    order: 2;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 0.9375rem;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .nav ul {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nav a {
+    font-size: 0.9375rem;
+  }
+
+  .hero,
+  .sec--projects,
+  .dark__in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .hero__art {
+    order: -1;
+    margin-inline: -4%;
+  }
+
+  .news {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .news li,
+  .news li:first-child {
+    padding: 24px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .projects__art {
+    max-width: 260px;
+  }
+
+  .projects li {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+}

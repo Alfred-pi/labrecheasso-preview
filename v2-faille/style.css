@@ -1,0 +1,426 @@
+/* Piste 2 · La faille
+   La maquette d'Arthur, telle quelle : fond crème, orange du logo, texte
+   corail, menu en liste à filets, tableau de contact. Notre seul ajout est
+   une fissure, une seule, qui descend toute la page et fend les images. */
+
+:root {
+  --bg: #fffcf5;
+  --ink: #1c1b19;
+  --soft: #55524c;
+  --line: rgba(28, 27, 25, 0.3);
+  --orange: #d25500;
+  --coral: #f2512f;
+  --focus: #1c1b19;
+  --field-line: rgba(28, 27, 25, 0.45);
+  --field-bg: #fff;
+  --field-error: #a3200d;
+  --feedback-bg: #f6efe2;
+  --gutter: clamp(40px, 8vw, 112px);
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+body {
+  font-family: "Red Hat Text", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.wrap {
+  width: min(100% - 2 * clamp(20px, 5vw, 64px), 1200px);
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40%;
+  gap: var(--gutter);
+  align-items: center;
+}
+
+.grid--top {
+  align-items: start;
+}
+
+.page {
+  position: relative;
+}
+
+/* ── La fissure : un seul tracé, étiré sur toute la hauteur de la page ── */
+
+.faille-layer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.faille {
+  position: absolute;
+  top: 0;
+  right: calc(40% - 150px);
+  width: 120px;
+  height: 100%;
+  max-width: none;
+}
+
+.faille-fig {
+  display: none;
+}
+
+/* ── Accueil : logo, menu, photo ── */
+
+.home {
+  display: grid;
+  align-items: center;
+  min-height: min(100vh, 880px);
+  padding-block: 56px;
+}
+
+.home__logo img {
+  width: min(100%, 600px);
+}
+
+.home__tag {
+  margin-top: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+}
+
+.menu {
+  width: min(100%, 300px);
+  margin: 56px 0 0 auto;
+}
+
+.menu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.menu li:last-child a {
+  border-bottom: 0;
+}
+
+.menu a::after {
+  content: "→";
+  color: var(--orange);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu a:hover::after,
+.menu a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+.media {
+  position: relative;
+}
+
+.media img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.media--tall img {
+  aspect-ratio: 5 / 7;
+  max-height: min(84vh, 760px);
+  object-position: 62% 50%;
+}
+
+.media--wide img {
+  aspect-ratio: 6 / 5;
+}
+
+/* ── Barre de navigation : devient collante après l'accueil ── */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+}
+
+.bar__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.bar__brand img {
+  width: 112px;
+}
+
+.bar ul {
+  display: flex;
+  gap: 40px;
+}
+
+.bar ul a {
+  display: inline-block;
+  padding-block: 14px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bar ul a:hover {
+  color: var(--orange);
+}
+
+/* ── Écrans ── */
+
+.screen {
+  padding-block: clamp(72px, 11vw, 152px);
+}
+
+.label {
+  font-family: "Red Hat Display", system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.statement {
+  margin-top: 20px;
+  font-family: "Red Hat Display", system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.875rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--coral);
+  text-wrap: pretty;
+}
+
+.intro {
+  max-width: 30rem;
+  margin-top: 24px;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 28px;
+  font-weight: 600;
+}
+
+.more::before {
+  content: "»";
+  color: var(--orange);
+  transition: transform 0.2s ease;
+}
+
+.more:hover::before {
+  transform: translateX(4px);
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+/* Lignes à filets : news, contact (repris du tableau de la maquette) */
+
+.rows {
+  margin-top: 40px;
+}
+
+.rows > li,
+.rows > div {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rows > :first-child {
+  padding-top: 0;
+}
+
+.rows__key {
+  padding-top: 0.3rem;
+  font-family: "Red Hat Display", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.news h3 {
+  font-family: "Red Hat Display", system-ui, sans-serif;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.news li p:not(.rows__key) {
+  margin-top: 8px;
+  color: var(--soft);
+}
+
+.projects {
+  margin-top: 28px;
+  font-size: 1.1875rem;
+}
+
+.projects li {
+  padding-block: 4px;
+}
+
+.projects span {
+  display: inline-block;
+  width: 2rem;
+  font-weight: 600;
+  color: var(--orange);
+}
+
+/* ── Contact ── */
+
+.screen--contact {
+  border-top: 1px solid var(--line);
+}
+
+.screen--contact .grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.label--form {
+  margin-bottom: 40px;
+}
+
+.field label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background: #9c3f00;
+}
+
+/* ── Pied de page ── */
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding-block: 28px 36px;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+.foot__in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.foot__back {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── Écrans étroits : une colonne, la fissure reste sur les images ── */
+
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+
+  .grid,
+  .screen--contact .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .faille-layer {
+    display: none;
+  }
+
+  .faille-fig {
+    position: absolute;
+    top: -32px;
+    left: 58%;
+    display: block;
+    width: 64px;
+    height: calc(100% + 64px);
+    max-width: none;
+  }
+
+  .home {
+    min-height: 0;
+    padding-block: 40px 56px;
+  }
+
+  .menu {
+    width: 100%;
+    margin-top: 32px;
+  }
+
+  .menu a {
+    min-height: 56px;
+  }
+
+  .media--tall img,
+  .media--wide img {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+
+  .bar__brand {
+    display: none;
+  }
+
+  .bar ul {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .bar ul a {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .rows > li,
+  .rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 24px;
+  }
+}
