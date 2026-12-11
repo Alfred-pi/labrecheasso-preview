@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>La Brèche · Trois pistes simplifiées</title>
-  <meta name="description" content="Trois pistes simplifiées pour le site de l'association La Brèche, à Genève.">
+  <title>La Brèche · Neuf pistes simplifiées</title>
+  <meta name="description" content="Neuf pistes simplifiées pour le site de l'association La Brèche, à Genève.">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
@@ -73,7 +73,7 @@
     .pistes {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(24px, 3vw, 40px);
+      gap: clamp(48px, 6vw, 80px) clamp(24px, 3vw, 40px);
     }
 
     .piste a {
@@ -161,8 +161,8 @@
 <body>
   <header class="wrap">
     <img class="logo" src="assets/brand/logo-lettres-brique.svg" alt="La Brèche" width="168" height="45">
-    <h1>Trois pistes, plus simples, toujours autour de la brèche.</h1>
-    <p class="lead">Même contenu, même structure en une page. Seule change la façon de montrer la brèche : en matière, en trait ou en aplat.</p>
+    <h1>Neuf pistes, plus simples, toujours autour de la brèche.</h1>
+    <p class="lead">Neuf sites d'une seule page, sans 3D ni défilement piloté. Chacun montre la brèche à sa façon : en matière, en trait, en aplat ou en plan. Cliquez sur une image pour ouvrir la piste.</p>
   </header>
 
   <main class="wrap">
@@ -172,7 +172,7 @@
           <img src="assets/apercus/v1-mur.webp" alt="Aperçu de la piste 1 : un mur de crépi gris percé d'une brèche sur Plainpalais." width="960" height="600">
           <p class="piste__n">Piste 1</p>
           <h2>Le mur</h2>
-          <p>Le mur du premier site, à l'arrêt : une image fixe, puis le même crépi comme fond de page et une bande de brique. Plus rien ne bouge tout seul.</p>
+          <p>Le mur du premier site, à l'arrêt : une image fixe, puis le même crépi comme fond de page et une bande de brique.</p>
           <p class="piste__go">Ouvrir la piste 1 →</p>
         </a>
       </li>
@@ -181,7 +181,7 @@
           <img src="assets/apercus/v2-faille.webp" alt="Aperçu de la piste 2 : fond crème, logo orange, menu en liste et photo fendue par une fissure." width="960" height="600">
           <p class="piste__n">Piste 2</p>
           <h2>La faille</h2>
-          <p>Votre maquette, reprise telle quelle : fond crème, texte corail, menu en liste. Une seule fissure descend toute la page et fend les images.</p>
+          <p>La maquette de l'association, reprise telle quelle : fond crème, texte corail, menu en liste. Une seule fissure descend toute la page.</p>
           <p class="piste__go">Ouvrir la piste 2 →</p>
         </a>
       </li>
@@ -194,23 +194,77 @@
           <p class="piste__go">Ouvrir la piste 3 →</p>
         </a>
       </li>
+      <li class="piste">
+        <a href="serie-b/v1-mur/">
+          <img src="assets/apercus/serie-b-v1-mur.webp" alt="Aperçu de la piste 4 : mur de crépi percé d'une brèche de brique, grand titre à empattements." width="960" height="600" loading="lazy">
+          <p class="piste__n">Piste 4</p>
+          <h2>Le mur calme</h2>
+          <p>La même brèche dans le crépi, avec un titre à empattements, plus littéraire, et des news que l'on peut trier.</p>
+          <p class="piste__go">Ouvrir la piste 4 →</p>
+        </a>
+      </li>
+      <li class="piste">
+        <a href="serie-b/v2-fissure/">
+          <img src="assets/apercus/serie-b-v2-fissure.webp" alt="Aperçu de la piste 5 : fond noir, menu numéroté à gauche, photo révélée par une fissure orange." width="960" height="600" loading="lazy">
+          <p class="piste__n">Piste 5</p>
+          <h2>La fissure d'atelier</h2>
+          <p>La version sombre : menu numéroté sur le côté, grand titre blanc, la photo apparaît dans une fissure orange.</p>
+          <p class="piste__go">Ouvrir la piste 5 →</p>
+        </a>
+      </li>
+      <li class="piste">
+        <a href="serie-b/v3-claire/">
+          <img src="assets/apercus/serie-b-v3-claire.webp" alt="Aperçu de la piste 6 : fond clair, trois photos de Genève séparées par deux fissures." width="960" height="600" loading="lazy">
+          <p class="piste__n">Piste 6</p>
+          <h2>La brèche claire</h2>
+          <p>La plus lumineuse : fond clair, trois vues de Genève côte à côte, séparées par deux fissures.</p>
+          <p class="piste__go">Ouvrir la piste 6 →</p>
+        </a>
+      </li>
+      <li class="piste">
+        <a href="serie-c/v1-ouverture/">
+          <img src="assets/apercus/serie-c-v1-ouverture.webp" alt="Aperçu de la piste 7 : fond de crépi clair, brèche de brique arrondie ouvrant sur la place des Augustins." width="960" height="600" loading="lazy">
+          <p class="piste__n">Piste 7</p>
+          <h2>La brèche ouverte</h2>
+          <p>Une brèche de brique aux bords arrondis, sur un crépi clair. Boutons ronds, ton plus doux.</p>
+          <p class="piste__go">Ouvrir la piste 7 →</p>
+        </a>
+      </li>
+      <li class="piste">
+        <a href="serie-c/v2-faille/">
+          <img src="assets/apercus/serie-c-v2-faille.webp" alt="Aperçu de la piste 8 : fond blanc cassé, liste de liens et carte grise fendue par une lézarde orange." width="960" height="600" loading="lazy">
+          <p class="piste__n">Piste 8</p>
+          <h2>La lézarde</h2>
+          <p>La plus sobre : presque tout en texte, des liens en liste, et une seule image fendue par une lézarde orange.</p>
+          <p class="piste__go">Ouvrir la piste 8 →</p>
+        </a>
+      </li>
+      <li class="piste">
+        <a href="serie-c/v3-strates/">
+          <img src="assets/apercus/serie-c-v3-strates.webp" alt="Aperçu de la piste 9 : titre à empattements et brèche dessinée comme une coupe d'architecte hachurée." width="960" height="600" loading="lazy">
+          <p class="piste__n">Piste 9</p>
+          <h2>Les strates</h2>
+          <p>La brèche dessinée comme une coupe d'architecte, avec hachures et cotes. Titres à empattements.</p>
+          <p class="piste__go">Ouvrir la piste 9 →</p>
+        </a>
+      </li>
     </ol>
 
     <section class="retours" aria-labelledby="t-retours">
-      <h2 id="t-retours">Vos retours</h2>
+      <h2 id="t-retours">Les retours pris en compte</h2>
       <ol>
-        <li><strong>Onglet News</strong><span>Présent dans le menu des trois pistes, avec trois nouvelles d'exemple.</span></li>
+        <li><strong>Onglet News</strong><span>Présent dans le menu des neuf pistes, avec des nouvelles d'exemple.</span></li>
         <li><strong>Mots soulignés</strong><span>Plus aucun mot souligné dans les textes.</span></li>
         <li><strong>Défilement des verbes</strong><span>Supprimé. Rien ne défile à l'horizontale.</span></li>
-        <li><strong>Simplifier</strong><span>Une page, cinq blocs : accueil, association, news, projets, contact.</span></li>
-        <li><strong>Cartouche</strong><span>Logo sans son cadre orange, navigation à plat.</span></li>
-        <li><strong>Typographie</strong><span>Une police sans empattement, calme, différente dans chaque piste.</span></li>
+        <li><strong>Simplifier</strong><span>Une seule page à chaque fois. Les pistes 1 à 3 sont les plus courtes ; les pistes 4 à 9 gardent une section pour adhérer et un tri des news.</span></li>
+        <li><strong>Cartouche</strong><span>Logo sans son cadre orange dans les neuf pistes.</span></li>
+        <li><strong>Typographie</strong><span>Revue dans chaque piste : sans empattement partout, sauf les titres des pistes 4 et 9.</span></li>
       </ol>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>Maquettes de travail. Les news et les projets sont des exemples, en attendant les contenus de l'association.</p>
+    <p>Maquettes de travail. Les news, les projets, le code QR et l'IBAN sont des exemples, en attendant les contenus de l'association.</p>
   </footer>
 </body>
 </html>

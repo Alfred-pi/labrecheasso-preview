@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>La Brèche · Piste 1 : Le Mur Calme</title>
+  <meta name="description" content="Association La Brèche à Genève : réfléchir, agir et promouvoir des dynamiques sociales et culturelles dans la perspective d'un développement urbain durable.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../assets/fonts/v1-mur.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <section class="wall-hero" id="top" aria-label="Introduction">
+    <header class="header">
+      <div class="frame header__inner">
+        <a class="brand" href="#top" aria-label="Association La Brèche, accueil">
+          <img src="../assets/brand/logo-lettres-encre.svg" alt="La Brèche" width="136" height="36">
+        </a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-v1" data-menu-toggle>
+          <span data-menu-label>Menu</span>
+        </button>
+
+        <nav class="nav" id="nav-v1" aria-label="Navigation principale" data-menu>
+          <ul class="nav__list">
+            <li><a href="#news">News</a></li>
+            <li><a href="#association">L'association</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <a class="nav__join" href="#participer">Adhérer <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="frame wall-hero__content">
+      <div class="wall-hero__copy">
+        <p class="wall-hero__place">Genève · Place des Augustins</p>
+        <h1>Ouvrir des <em>brèches</em> dans la ville.</h1>
+        <p class="wall-hero__lead">
+          À Genève, La Brèche rassemble habitants, artistes et partenaires pour faire naître des dynamiques sociales et culturelles durables.
+        </p>
+        <div class="wall-hero__actions">
+          <a class="btn btn--brick" href="#participer">Devenir membre</a>
+          <a class="link-quiet" href="#news">Voir les news <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <p class="wall-hero__caption" aria-hidden="true">Plaine de Plainpalais · Genève</p>
+    </div>
+
+    <figure class="wall-hero__mobile-img">
+      <img src="../assets/mur-ouvert.jpg" alt="Mur crépi ouvert sur des briques anciennes et la Plaine de Plainpalais à Genève" width="1600" height="1000">
+    </figure>
+  </section>
+
+  <main id="contenu">
+    <section class="section section--paper" id="news" aria-labelledby="news-title" data-news-root>
+      <div class="frame editorial">
+        <div class="editorial__rail" aria-hidden="true">
+          <span class="rail-num">01</span>
+          <svg class="rail-crack" viewBox="0 0 24 220" fill="none">
+            <path d="M12 0 L13 28 L9 54 L14 82 L10 116 L15 148 L11 182 L12 220" stroke="var(--brick)" stroke-width="1.35" stroke-opacity="0.72"/>
+            <path d="M9 54 L3 68" stroke="var(--brick)" stroke-width="0.9" stroke-opacity="0.5"/>
+            <path d="M15 148 L21 162" stroke="var(--brick)" stroke-width="0.9" stroke-opacity="0.5"/>
+          </svg>
+        </div>
+
+        <div class="editorial__main">
+          <div class="section-head">
+            <div>
+              <h2 id="news-title">News de l'association</h2>
+              <p class="section-intro">
+                Recherche de nouveaux membres, rendez-vous de quartier et avancées des projets en cours.
+              </p>
+            </div>
+            <div class="tabs" role="group" aria-label="Filtrer les nouvelles par catégorie">
+              <button type="button" class="tab" data-news-filter="toutes" aria-pressed="true">Toutes</button>
+              <button type="button" class="tab" data-news-filter="membres" aria-pressed="false">Membres</button>
+              <button type="button" class="tab" data-news-filter="evenements" aria-pressed="false">Événements</button>
+              <button type="button" class="tab" data-news-filter="projets" aria-pressed="false">Projets</button>
+            </div>
+          </div>
+
+          <p class="sr-only" aria-live="polite" data-news-status></p>
+
+          <div class="ledger" data-fade>
+            <article class="ledger__row" data-news-item data-category="membres">
+              <div class="ledger__meta">
+                <span class="ledger__cat">Nouveaux membres</span>
+                <time datetime="2026-12-10">Décembre 2026</time>
+              </div>
+              <h3>Rejoignez le comité et les groupes de travail</h3>
+              <div class="ledger__body">
+                <p>
+                  L'association accueille toute personne motivée par la vie de quartier, la culture ou l'organisation de rencontres locales à Genève. Aucun prérequis, juste l'envie de faire ensemble.
+                </p>
+                <a class="action-link" href="#participer">Remplir le formulaire d'adhésion <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="ledger__row" data-news-item data-category="evenements">
+              <div class="ledger__meta">
+                <span class="ledger__cat">Événement</span>
+                <time datetime="2026-12-18">À venir</time>
+              </div>
+              <h3>Rencontre ouverte à Plainpalais</h3>
+              <div class="ledger__body">
+                <p>
+                  Un moment simple autour d'un verre pour présenter La Brèche, échanger sur les envies du quartier et lancer les premières idées de l'année.
+                </p>
+                <p class="ledger__hint">Date et lieu à confirmer · Exemple d'annonce</p>
+              </div>
+            </article>
+
+            <article class="ledger__row" data-news-item data-category="projets">
+              <div class="ledger__meta">
+                <span class="ledger__cat">Avancement de projet</span>
+                <time datetime="2026-11-28">En cours</time>
+              </div>
+              <h3>Premiers repérages entre Augustins et La Jonction</h3>
+              <div class="ledger__body">
+                <p>
+                  Le comité recense les lieux et partenaires genevois prêts à accueillir des interventions artistiques et des rencontres publiques en 2027.
+                </p>
+                <a class="action-link" href="#projets">Découvrir les pistes de projets <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+
+          <p class="example-note">
+            Exemples de nouvelles en attendant les contenus fournis par le comité. Chaque entrée peut être ajoutée ou modifiée librement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--warm" id="association" aria-labelledby="about-title">
+      <div class="frame editorial">
+        <div class="editorial__rail" aria-hidden="true">
+          <span class="rail-num">02</span>
+          <svg class="rail-crack" viewBox="0 0 24 220" fill="none">
+            <path d="M12 0 L10 38 L15 74 L9 112 L14 156 L11 190 L12 220" stroke="var(--brick)" stroke-width="1.35" stroke-opacity="0.72"/>
+            <path d="M15 74 L22 88" stroke="var(--brick)" stroke-width="0.9" stroke-opacity="0.5"/>
+          </svg>
+        </div>
+
+        <div class="editorial__main" data-fade>
+          <p class="section-tag" id="about-title">L'association</p>
+
+          <blockquote class="statute">
+            <p>
+              « Elle a pour but de <em>réfléchir</em>, d'<em>agir</em> et de <em>promouvoir</em> des dynamiques sociales et culturelles dans la perspective d'un développement urbain durable. »
+            </p>
+            <footer>Extrait des statuts · Association La Brèche, Genève</footer>
+          </blockquote>
+
+          <div class="about-spread">
+            <div class="about-spread__text">
+              <p class="lead-copy">
+                La Brèche considère l'expression artistique et culturelle comme un vecteur essentiel de communication, de lien social et de cohésion urbaine.
+              </p>
+              <p>
+                Basée à la Place des Augustins, l'association réunit habitantes, habitants, artistes et partenaires locaux autour d'actions concrètes dans les quartiers genevois.
+              </p>
+
+              <dl class="facts">
+                <div><dt>Siège</dt><dd>Place des Augustins 3, 1205 Genève</dd></div>
+                <div><dt>Statut</dt><dd>Association sans but lucratif</dd></div>
+                <div><dt>Comité</dt><dd>Arthur Modoianu, Myriam Abourousse, Patricia Leoz</dd></div>
+                <div><dt>IDE</dt><dd>CHE-450.169.407</dd></div>
+              </dl>
+            </div>
+
+            <div class="about-spread__side">
+              <figure class="clean-photo">
+                <img src="../assets/geneve-jonction-confluence.jpg" alt="La pointe de la Jonction à Genève où se rejoignent le Rhône et l'Arve" width="1280" height="853" loading="lazy">
+                <figcaption>Confluence du Rhône et de l'Arve, La Jonction</figcaption>
+              </figure>
+
+              <ol class="pillars">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <h3>Réfléchir</h3>
+                    <p>Observer les quartiers genevois, écouter leurs usages et imaginer d'autres façons d'habiter la ville durablement.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <h3>Agir</h3>
+                    <p>Passer de l'idée au terrain par des initiatives collectives, des ateliers ouverts et des rencontres de quartier.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <h3>Promouvoir</h3>
+                    <p>Donner place et visibilité à la création artistique et culturelle dans la vie commune.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="projets" aria-labelledby="projects-title">
+      <div class="frame editorial">
+        <div class="editorial__rail" aria-hidden="true">
+          <span class="rail-num">03</span>
+          <svg class="rail-crack" viewBox="0 0 24 220" fill="none">
+            <path d="M12 0 L14 42 L9 84 L13 130 L10 176 L12 220" stroke="var(--brick)" stroke-width="1.35" stroke-opacity="0.72"/>
+            <path d="M9 84 L3 98" stroke="var(--brick)" stroke-width="0.9" stroke-opacity="0.5"/>
+          </svg>
+        </div>
+
+        <div class="editorial__main" data-fade>
+          <div class="section-head">
+            <div>
+              <h2 id="projects-title">Les projets</h2>
+              <p class="section-intro">
+                Aperçu de la présentation éditoriale en attendant les projets réels et photographies fournis par le comité.
+              </p>
+            </div>
+          </div>
+
+          <article class="project-lead">
+            <figure class="project-lead__media">
+              <img src="../assets/geneve-augustins.jpg" alt="La terrasse du kiosque sur la Place des Augustins à Genève" width="1280" height="853" loading="lazy">
+            </figure>
+            <div class="project-lead__body">
+              <p class="project__meta">01 · Vie de quartier · Exemple</p>
+              <h3>Mémoire des Augustins</h3>
+              <p>
+                Récits d'habitants, photographies de rue et moments partagés pour documenter la vie quotidienne autour de la place où siège l'association.
+              </p>
+            </div>
+          </article>
+
+          <div class="project-trio">
+            <article class="project-col">
+              <img src="../assets/geneve-viaduc-jonction.jpg" alt="L'arche en béton du viaduc de la Jonction à Genève" width="1280" height="853" loading="lazy">
+              <p class="project__meta">02 · Urbanisme transitoire · Exemple</p>
+              <h3>Lieux en attente</h3>
+              <p>Réinvestir temporairement des espaces délaissés entre Rhône et Arve pour y faire naître de nouveaux usages collectifs.</p>
+            </article>
+
+            <article class="project-col">
+              <img src="../assets/geneve-street-art.jpg" alt="Fresque sur une palissade dans l'espace public genevois" width="1280" height="853" loading="lazy">
+              <p class="project__meta">03 · Espace public · Exemple</p>
+              <h3>Murs ouverts</h3>
+              <p>Inviter des artistes dans la rue et ouvrir des ateliers participatifs pour transformer les façades en terrain d'expression.</p>
+            </article>
+
+            <article class="project-col">
+              <img src="../assets/geneve-usine.jpg" alt="Façade peinte de L'Usine à Genève" width="1280" height="853" loading="lazy">
+              <p class="project__meta">04 · Rencontres · Exemple</p>
+              <h3>Paroles de ville</h3>
+              <p>Soirées de discussion ouvertes à tous pour croiser les regards d'artistes, d'habitants et d'acteurs urbains à Genève.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--stone" id="participer" aria-labelledby="join-title">
+      <div class="frame editorial">
+        <div class="editorial__rail" aria-hidden="true">
+          <span class="rail-num">04</span>
+          <svg class="rail-crack" viewBox="0 0 24 180" fill="none">
+            <path d="M12 0 L10 46 L14 96 L11 142 L12 180" stroke="var(--brick)" stroke-width="1.35" stroke-opacity="0.72"/>
+          </svg>
+        </div>
+
+        <div class="editorial__main" data-fade>
+          <div class="section-head">
+            <div>
+              <h2 id="join-title">Rejoindre et soutenir</h2>
+              <p class="section-intro">
+                Devenir membre actif, contribuer ponctuellement à un projet ou soutenir l'association par un don.
+              </p>
+            </div>
+          </div>
+
+          <div class="join-grid">
+            <form class="form" data-demo-form novalidate>
+              <h3>Demande d'adhésion</h3>
+
+              <fieldset class="membership">
+                <legend>Votre souhait</legend>
+                <div class="choices">
+                  <label class="choice">
+                    <input type="radio" name="role" value="actif" checked>
+                    <span>Membre actif</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="role" value="soutien">
+                    <span>Membre de soutien</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="role" value="contact">
+                    <span>Rester informé</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="v1-name">Prénom et nom</label>
+                <input id="v1-name" name="name" type="text" autocomplete="name" required>
+                <p class="field__error" data-error-for="name" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="v1-email">Adresse e-mail</label>
+                <input id="v1-email" name="email" type="email" autocomplete="email" required>
+                <p class="field__error" data-error-for="email" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="v1-msg">Quelques mots <span class="optional">(facultatif)</span></label>
+                <textarea id="v1-msg" name="message" rows="3" placeholder="Un projet, une envie, une question…"></textarea>
+              </div>
+
+              <button class="btn btn--brick" type="submit">Envoyer la demande</button>
+              <p class="form__feedback" data-form-feedback tabindex="-1" role="status" hidden></p>
+            </form>
+
+            <div class="support">
+              <h3>Soutenir financièrement</h3>
+              <p>
+                Les dons servent directement aux rencontres, ateliers et initiatives menées dans les quartiers. Coordonnées d'exemple à remplacer par celles de l'association.
+              </p>
+
+              <div class="support__row">
+                <figure class="support__qr">
+                  <img src="../assets/twint-qr-exemple.svg" alt="Exemple de QR code TWINT de l'association" width="128" height="128" loading="lazy">
+                  <figcaption>TWINT (exemple)</figcaption>
+                </figure>
+
+                <dl class="support__bank">
+                  <dt>Titulaire</dt>
+                  <dd>Association La Brèche, Genève</dd>
+                  <dt>IBAN (exemple)</dt>
+                  <dd id="v1-iban">CH00 0000 0000 0000 0000 0</dd>
+                </dl>
+              </div>
+
+              <button class="btn btn--outline" type="button" data-copy="#v1-iban" data-copy-status="#v1-copy-status">
+                Copier l'IBAN
+              </button>
+              <p class="support__status" id="v1-copy-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="frame">
+      <div class="footer__top">
+        <div>
+          <img class="footer__logo" src="../assets/brand/logo-lettres-clair.svg" alt="La Brèche" width="150" height="40">
+          <p class="footer__lead">Une idée de projet, une envie de collaborer ou une question pour le comité ?</p>
+          <a class="footer__mail" href="mailto:contact@labrecheasso.ch">contact@labrecheasso.ch</a>
+        </div>
+
+        <dl class="footer__meta">
+          <div>
+            <dt>Adresse</dt>
+            <dd>Place des Augustins 3<br>1205 Genève</dd>
+          </div>
+          <div>
+            <dt>Comité</dt>
+            <dd>Arthur Modoianu<br>Myriam Abourousse<br>Patricia Leoz</dd>
+          </div>
+          <div>
+            <dt>Identification</dt>
+            <dd>IDE CHE-450.169.407<br>Sans but lucratif</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="footer__bottom">
+        <p>Association La Brèche · Genève</p>
+        <p>Photos : Wikimedia Commons (Plaine de Plainpalais, Place des Augustins : MHM55, CC BY-SA 4.0). Nouvelles, projets, QR et IBAN présentés à titre d'exemple.</p>
+        <nav class="proposal-links" aria-label="Autres pistes de présentation">
+          <a href="../../">Comparer les neuf pistes</a>
+          <span aria-hidden="true">·</span>
+          <span aria-current="page">Piste 4 : Le mur calme</span>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../shared/site.js"></script>
+</body>
+</html>
